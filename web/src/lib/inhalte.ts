@@ -18,7 +18,7 @@ export type Termin = {datum: string; titel: string; ort?: string; uhrzeit?: stri
 export type Galerie = {slug: string; titel: string; jahr: number; anzahl: number; titelbild: Bild; bilder: Bild[]}
 export type Einstellungen = {
   heroBild: Bild; heroUntertitel: string; mitgliedBild: Bild; aufnahmeantrag?: string
-  zahlen: {wert: string; label: string; hervorheben?: boolean}[]
+  zahlen: {wert: string; label: string; hervorheben?: boolean; automatisch?: boolean}[]
   verein: {name: string; vorsitz: string; strasse: string; ort: string; email: string; telefon: string}
   fremdhengste?: string; datenschutzHtml?: string
   instagram?: string; facebook?: string; fotoNachweis?: string

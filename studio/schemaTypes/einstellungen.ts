@@ -17,6 +17,10 @@ export const einstellungen = defineType({
         defineField({name: 'wert', title: 'Zahl', type: 'string'}),
         defineField({name: 'label', title: 'Beschriftung', type: 'string'}),
         defineField({name: 'hervorheben', title: 'Blau hervorheben', type: 'boolean'}),
+        defineField({
+          name: 'automatisch', title: 'Anzahl der Hengste automatisch zählen', type: 'boolean',
+          description: 'Zeigt statt der eingetragenen Zahl, wie viele Hengste „In dieser Decksaison anzeigen“ haben. Bei der Beschriftung „Zuchthengste“ ist das automatisch an.',
+        }),
       ], preview: {select: {title: 'wert', subtitle: 'label'}}})],
       validation: (r) => r.max(4),
     }),

@@ -55,7 +55,7 @@ const collageLabel = mitBildern ? mitBildern.titel : neuesteGalerie?.titel
 <!-- Zahlen -->
 <section aria-label="Bestand" class="w" style="padding-bottom: 136px">
   <div class="zahlen">
-    {e.zahlen.map((z) => (
+    {e.zahlen.map((z) => ({...z, wert: (z.automatisch ?? /zuchthengst/i.test(z.label)) ? String(alleHengste.length) : z.wert})).map((z) => (
       <div style="padding: 28px 24px 0 0">
         <div class="serif" style={`font-size: clamp(72px, 8vw, 104px); line-height: .9${z.hervorheben ? '; color: var(--hell); font-style: italic' : ''}`}>{z.wert}</div>
         <p class="lbl" style="margin-top: 16px">{z.label}</p>

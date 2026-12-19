@@ -1,0 +1,43 @@
+---
+import Basis from '../../layouts/Basis.astro'
+import Galerie from '../../components/Galerie.astro'
+import {beitraege, datumLang} from '../../lib/inhalte'
+
+export async function getStaticPaths() {
+  const alle = await beitraege()
+  return alle.map((b, i) => ({params: {slug: b.slug}, props: {b, weiter: alle[i + 1] ?? null}}))
+}
+const {b, weiter} = Astro.props
+---
+<Basis titel={b.titel} aktiv="aktuelles" beschreibung={b.teaser}>
+  <article>
+    <header class="w" style="padding-top: 112px; padding-bottom: 48px; max-width: 1040px">
+      <p class="lbl" style="margin-bottom: 20px"><a href="/aktuelles/" style="color: var(--mute)">Aktuelles</a> / {[b.kategorie, datumLang(b.datum)].filter(Boolean).join(', ')}</p>
+      <h1 class="serif" style="font-size: clamp(44px, 5.6vw, 80px); line-height: 1">{b.titel}</h1>
+    </header>
+    <div class="w" style="padding-bottom: 56px">
+      <div class="rahmen" style="aspect-ratio: 16 / 9"><img class="ph" src={b.bild.src} alt={b.bild.alt} style={b.bild.pos ? `object-position: ${b.bild.pos}` : undefined}></div>
+    </div>
+    <div class="w" style="max-width: 1040px; padding-bottom: 96px">
+      <div class="prosa" set:html={b.html} />
+    </div>
+    {b.bilder.length > 0 && (
+      <section class="w" style="padding-bottom: 112px">
+        <p class="lbl" style="margin-bottom: 24px">{b.bilder.length} Bilder</p>
+        <Galerie bilder={b.bilder} />
+      </section>
+    )}
+  </article>
+  {weiter && (
+    <a href={`/aktuelles/${weiter.slug}/`} class="weiter">
+      <div class="w" style="padding-top: 56px; padding-bottom: 56px">
+        <p class="lbl" style="margin-bottom: 12px">Älterer Beitrag</p>
+        <p class="serif" style="font-size: clamp(28px, 3vw, 40px); line-height: 1.1">{weiter.titel}</p>
+      </div>
+    </a>
+  )}
+</Basis>
+<style>
+  .weiter { display: block; text-decoration: none; background: var(--surf); border-top: 1px solid var(--line); }
+  .weiter:hover .serif { color: var(--hell); }
+</style>

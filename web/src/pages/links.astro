@@ -1,0 +1,21 @@
+---
+import Basis from '../layouts/Basis.astro'
+import Seitenkopf from '../components/Seitenkopf.astro'
+import {links} from '../lib/inhalte'
+const liste = await links()
+---
+<Basis titel="Links">
+  <Seitenkopf label="Partner und Verbände" titel="Links" />
+  <section class="w" style="padding-bottom: 128px">
+    {liste.map((l) => (
+      <a href={l.url} rel="noopener" class="zeile link">
+        <span class="serif" style="font-size: 26px">{l.titel}</span>
+        <span class="lbl">{new URL(l.url).hostname.replace(/^www\./, '')}</span>
+      </a>
+    ))}
+  </section>
+</Basis>
+<style>
+  .link { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: 24px 0; text-decoration: none; }
+  .link:hover .serif { color: var(--hell); }
+</style>

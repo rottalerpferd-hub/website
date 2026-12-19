@@ -1,0 +1,43 @@
+import {defineArrayMember, defineField, defineType} from 'sanity'
+
+export const einstellungen = defineType({
+  name: 'einstellungen',
+  title: 'Allgemeine Einstellungen',
+  type: 'document',
+  groups: [
+    {name: 'start', title: 'Startseite', default: true},
+    {name: 'verein', title: 'Verein und Impressum'},
+  ],
+  fields: [
+    defineField({name: 'heroBild', title: 'Titelfoto der Startseite', type: 'bild', group: 'start'}),
+    defineField({name: 'heroUntertitel', title: 'Text unter der Überschrift', type: 'text', rows: 3, group: 'start'}),
+    defineField({
+      name: 'zahlen', title: 'Kennzahlen', type: 'array', group: 'start',
+      of: [defineArrayMember({type: 'object', fields: [
+        defineField({name: 'wert', title: 'Zahl', type: 'string'}),
+        defineField({name: 'label', title: 'Beschriftung', type: 'string'}),
+        defineField({name: 'hervorheben', title: 'Blau hervorheben', type: 'boolean'}),
+      ], preview: {select: {title: 'wert', subtitle: 'label'}}})],
+      validation: (r) => r.max(4),
+    }),
+    defineField({name: 'mitgliedBild', title: 'Foto beim Aufruf „Mitglied werden“', type: 'bild', group: 'start'}),
+    defineField({name: 'aufnahmeantrag', title: 'Aufnahmeantrag (PDF)', type: 'file', options: {accept: 'application/pdf'}, group: 'start'}),
+    defineField({name: 'fremdhengste', title: 'Hinweis Fremdhengste', type: 'text', rows: 3, group: 'start'}),
+    defineField({
+      name: 'verein', title: 'Verein (für Fußzeile und Impressum)', type: 'object', group: 'verein',
+      fields: [
+        defineField({name: 'name', title: 'Name des Vereins', type: 'string'}),
+        defineField({name: 'vorsitz', title: '1. Vorsitzende/r', type: 'string'}),
+        defineField({name: 'strasse', title: 'Straße', type: 'string'}),
+        defineField({name: 'ort', title: 'PLZ und Ort', type: 'string'}),
+        defineField({name: 'email', title: 'E-Mail', type: 'string'}),
+        defineField({name: 'telefon', title: 'Telefon', type: 'string'}),
+      ],
+    }),
+    defineField({name: 'datenschutz', title: 'Datenschutzerklärung', type: 'array', group: 'verein', of: [defineArrayMember({type: 'block'})]}),
+    defineField({name: 'instagram', title: 'Instagram-Adresse', type: 'url', group: 'verein'}),
+    defineField({name: 'facebook', title: 'Facebook-Adresse', type: 'url', group: 'verein'}),
+    defineField({name: 'fotoNachweis', title: 'Fotonachweis (Fußzeile)', type: 'string', group: 'verein'}),
+  ],
+  preview: {prepare: () => ({title: 'Allgemeine Einstellungen'})},
+})

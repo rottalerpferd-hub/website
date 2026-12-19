@@ -1,0 +1,11 @@
+---
+import Basis from '../layouts/Basis.astro'
+import Seitenkopf from '../components/Seitenkopf.astro'
+import TerminListe from '../components/TerminListe.astro'
+import {termine} from '../lib/inhalte'
+const liste = await termine()
+---
+<Basis titel="Termine" aktiv="termine">
+  <Seitenkopf label="Veranstaltungen" titel="Die nächsten" akzent="Termine" />
+  <section class="w" style="padding-bottom: 128px"><TerminListe termine={liste} /></section>
+</Basis>

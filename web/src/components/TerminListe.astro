@@ -1,0 +1,27 @@
+---
+import {datumKurz, wochentag, type Termin} from '../lib/inhalte'
+interface Props { termine: Termin[] }
+const {termine} = Astro.props
+---
+{termine.length === 0 ? (
+  <p class="mute zeile" style="padding: 28px 0">Zurzeit sind keine Termine eingetragen.</p>
+) : (
+  <div>
+    {termine.map((t) => (
+      <div class="zeile termin">
+        <div style="width: 230px; flex: none">
+          <span class="serif" style="display: block; font-size: 40px; line-height: 1">{datumKurz(t.datum)}{t.datum.slice(0, 4)}</span>
+          <span class="lbl">{wochentag(t.datum)}{t.uhrzeit && `, ${t.uhrzeit}`}</span>
+        </div>
+        <div style="flex: 1 1 320px; min-width: 0">
+          <p style="margin-bottom: 4px; font-size: 20px; font-weight: 650">{t.titel}</p>
+          {t.ort && <p class="mute" style="font-size: 15px">{t.ort}</p>}
+          {t.beschreibung && <p class="mute" style="font-size: 15px; margin-top: 8px">{t.beschreibung}</p>}
+        </div>
+      </div>
+    ))}
+  </div>
+)}
+<style>
+  .termin { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 48px; padding: 28px 0; }
+</style>

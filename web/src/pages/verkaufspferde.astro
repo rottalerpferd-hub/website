@@ -1,0 +1,25 @@
+---
+import Basis from '../layouts/Basis.astro'
+import Seitenkopf from '../components/Seitenkopf.astro'
+import {verkauf, telLink} from '../lib/inhalte'
+const liste = await verkauf()
+---
+<Basis titel="Verkaufspferde" aktiv="verkauf">
+  <Seitenkopf label="Verkaufspferde" titel="Ein Rottaler" akzent="für Sie" text="Rottaler Pferde zum Verkauf vermitteln diese Züchter. Rufen Sie einfach an oder schreiben Sie eine E-Mail." />
+  <section class="w" style="padding-bottom: 128px">
+    <div class="kontakte">
+      {liste.map((k) => (
+        <div>
+          <p class="serif" style="font-size: 30px; margin-bottom: 10px">{k.name}</p>
+          {k.telefon && <p><a href={telLink(k.telefon)}>{k.telefon}</a></p>}
+          {k.email && <p><a href={`mailto:${k.email}`} class="mute">{k.email}</a></p>}
+        </div>
+      ))}
+    </div>
+  </section>
+</Basis>
+<style>
+  .kontakte { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); border-top: 1px solid var(--line); }
+  .kontakte > div { padding: 28px 24px 28px 0; border-bottom: 1px solid var(--line); }
+  .kontakte a { text-decoration: none; }
+</style>

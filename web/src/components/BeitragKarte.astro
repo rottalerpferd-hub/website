@@ -1,0 +1,14 @@
+---
+import {datumLang, klein, type Beitrag} from '../lib/inhalte'
+interface Props { b: Beitrag }
+const {b} = Astro.props
+const bild = klein(b.bild, 900)
+---
+<a href={`/aktuelles/${b.slug}/`} class="karte">
+  <div class="rahmen" style="aspect-ratio: 3 / 2">
+    <img class="ph" src={bild.src} alt={bild.alt} style={bild.pos ? `object-position: ${bild.pos}` : undefined} loading="lazy">
+  </div>
+  <p class="lbl" style="margin: 24px 0 10px">{datumLang(b.datum)}</p>
+  <h3 class="serif" style="margin-bottom: 10px; font-size: 30px; line-height: 1.15">{b.titel}</h3>
+  {b.teaser && <p class="mute" style="font-size: 15px; line-height: 1.55">{b.teaser}</p>}
+</a>

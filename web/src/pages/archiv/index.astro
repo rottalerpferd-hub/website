@@ -1,0 +1,25 @@
+---
+import Basis from '../../layouts/Basis.astro'
+import Seitenkopf from '../../components/Seitenkopf.astro'
+import {galerien, klein} from '../../lib/inhalte'
+const liste = await galerien()
+---
+<Basis titel="Archiv" aktiv="archiv">
+  <Seitenkopf label="Archiv" titel="Zuchtschauen" akzent="in Bildern" />
+  <section class="w" style="padding-bottom: 128px">
+    <div class="raster" style="gap: 36px 24px">
+      {liste.map((g) => {
+        const b = klein(g.titelbild, 800)
+        return (
+          <a href={`/archiv/${g.slug}/`} class="karte">
+            <div class="rahmen" style="aspect-ratio: 1 / 1"><img class="ph" src={b.src} alt={b.alt} style={b.pos ? `object-position: ${b.pos}` : undefined} loading="lazy"></div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line)">
+              <span class="serif" style="font-size: 30px">{g.titel.replace(String(g.jahr), '').trim() || 'Galerie'} {g.jahr}</span>
+              <span class="lbl">{g.anzahl} Fotos</span>
+            </div>
+          </a>
+        )
+      })}
+    </div>
+  </section>
+</Basis>

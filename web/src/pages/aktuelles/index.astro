@@ -1,0 +1,44 @@
+---
+import Basis from '../../layouts/Basis.astro'
+import Seitenkopf from '../../components/Seitenkopf.astro'
+import {beitraege, datumLang, klein} from '../../lib/inhalte'
+const [neu, ...rest] = await beitraege()
+---
+<Basis titel="Aktuelles" aktiv="aktuelles">
+  {neu && (
+    <section class="aufmacher">
+      <img class="ph" src={neu.bild.src} alt={neu.bild.alt} style={`position: absolute; inset: 0; object-position: ${neu.bild.pos ?? '50% 40%'}`}>
+      <div class="aufmacher-verlauf" aria-hidden="true"></div>
+      <div class="w" style="position: relative; width: 100%; padding-bottom: 88px">
+        <p class="lbl r1" style="margin-bottom: 18px; color: #fff">{[neu.kategorie, datumLang(neu.datum)].filter(Boolean).join(', ')}</p>
+        <h1 class="serif r2" style="margin-bottom: 24px; max-width: 900px; font-size: clamp(44px, 6vw, 88px); line-height: .98">{neu.titel}</h1>
+        {neu.teaser && <p class="r3" style="margin-bottom: 32px; max-width: 640px; font-size: 18px; color: var(--text-hell)">{neu.teaser}</p>}
+        <a href={`/aktuelles/${neu.slug}/`} class="btn btn-p r4">Weiterlesen</a>
+      </div>
+    </section>
+  )}
+  {rest.length > 0 && (
+    <section class="w abschnitt">
+      <h2 class="serif h3" style="margin-bottom: 40px">Weitere <em>Beiträge</em></h2>
+      {rest.map((b) => {
+        const bild = klein(b.bild, 1000)
+        return (
+          <a href={`/aktuelles/${b.slug}/`} class="zeile karte eintrag">
+            <div class="rahmen" style="aspect-ratio: 16 / 10"><img class="ph" src={bild.src} alt={bild.alt} style={bild.pos ? `object-position: ${bild.pos}` : undefined} loading="lazy"></div>
+            <div>
+              <p class="lbl" style="margin-bottom: 14px">{[b.kategorie, datumLang(b.datum)].filter(Boolean).join(', ')}</p>
+              <h3 class="serif" style="margin-bottom: 14px; font-size: 38px; line-height: 1.08">{b.titel}</h3>
+              {b.teaser && <p class="mute">{b.teaser}</p>}
+            </div>
+          </a>
+        )
+      })}
+    </section>
+  )}
+</Basis>
+<style>
+  .aufmacher { position: relative; min-height: min(680px, 85vh); display: flex; align-items: flex-end; overflow: hidden; }
+  .aufmacher-verlauf { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,19,21,0) 35%, rgba(17,19,21,.95) 100%); }
+  .eintrag { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px 56px; padding: 40px 0; align-items: center; }
+  .eintrag:hover h3 { color: var(--hell); }
+</style>

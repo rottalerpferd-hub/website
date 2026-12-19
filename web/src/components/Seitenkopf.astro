@@ -1,0 +1,15 @@
+---
+interface Props { label?: string; titel: string; akzent?: string; text?: string }
+const {label, titel, akzent, text} = Astro.props
+---
+<section class="w seitenkopf">
+  <div>
+    {label && <p class="lbl" style="margin-bottom: 20px">{label}</p>}
+    <h1 class="serif h1">{titel}{akzent && <> <em>{akzent}</em></>}</h1>
+  </div>
+  {text && <p class="mute" style="max-width: 440px">{text}</p>}
+</section>
+<style>
+  .seitenkopf { padding-top: 128px; padding-bottom: 72px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  @media (max-width: 700px) { .seitenkopf { padding-top: 72px; padding-bottom: 48px; } }
+</style>

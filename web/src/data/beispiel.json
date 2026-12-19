@@ -1,0 +1,365 @@
+{
+  "einstellungen": {
+    "heroBild": {
+      "src": "/img/hero.jpg",
+      "alt": "Rottaler Rappe im Fahrgeschirr, Nahaufnahme",
+      "pos": "35% 30%"
+    },
+    "heroUntertitel": "Edles, kräftiges Warmblut aus Niederbayern. Im Stutbuch seit 1907, heute eine der seltensten Pferderassen Deutschlands.",
+    "mitgliedBild": {
+      "src": "/img/snow.jpg",
+      "alt": "Zwei Rottaler Rappen im Schneetreiben",
+      "pos": "30% 40%"
+    },
+    "aufnahmeantrag": "https://www.rottalerpferd.de/_files/ugd/cf2476_2fb2274cafec4834abc9520db2e63ed8.pdf",
+    "zahlen": [
+      {
+        "wert": "1907",
+        "label": "Erstes Rottaler Stutbuch"
+      },
+      {
+        "wert": "80",
+        "label": "Eingetragene Pferde"
+      },
+      {
+        "wert": "25",
+        "label": "Zuchtstuten"
+      },
+      {
+        "wert": "4",
+        "label": "Zuchthengste",
+        "hervorheben": true
+      }
+    ],
+    "verein": {
+      "name": "Förderkreis des Rottaler Pferdes e. V.",
+      "vorsitz": "Bernhard Käß",
+      "strasse": "Gerberstr. 2",
+      "ort": "92670 Windischeschenbach/Neuhaus",
+      "email": "bernhard.kaess@kaess-bau.de",
+      "telefon": "0170 5866029"
+    },
+    "instagram": "https://www.instagram.com/verein.des.rottaler.pferdes/",
+    "fotoNachweis": "Fotos: Förderkreis des Rottaler Pferdes, Fotografie Oehmig",
+    "facebook": "https://www.facebook.com/RottalerPferde/"
+  },
+  "hengste": [
+    {
+      "slug": "eric",
+      "name": "Eric",
+      "zusatz": "",
+      "badge": "Gekört 2026",
+      "bild": {
+        "src": "/img/eric.jpg",
+        "alt": "Hengst Eric an der Hand, mit Körschärpe",
+        "pos": "45% 50%"
+      },
+      "geboren": "2023",
+      "stockmass": "1,64",
+      "hlp": "",
+      "hlpLabel": "",
+      "abstammung": "aus der Emma von Eichsfelder",
+      "text": "Natursprung von April bis einschließlich Juli auf Gut Feuerschwendt 2, 94154 Neukirchen vorm Wald. Züchter und Besitzer: Bernd Rogge, 0160 2807671.",
+      "kontaktName": "Philip Degenhardt",
+      "kontaktTelefon": "0170 1613019"
+    },
+    {
+      "slug": "made-in-oagn",
+      "name": "Made in Oagn",
+      "zusatz": "",
+      "badge": "Gekört 2026",
+      "bild": {
+        "src": "/img/oagn.jpg",
+        "alt": "Hengst Made in Oagn mit Körschärpe",
+        "pos": "40% 50%"
+      },
+      "geboren": "2023",
+      "stockmass": "1,66",
+      "hlp": "",
+      "hlpLabel": "",
+      "abstammung": "von Milano v. Mauthaus",
+      "text": "Natursprung beim Dullinger, Gemeinde Bad Füssing. Züchterin und Besitzerin: Christiane Bauer-Dullinger.",
+      "kontaktName": "Christiane Bauer-Dullinger",
+      "kontaktTelefon": "0151 59016542"
+    },
+    {
+      "slug": "bellissimo",
+      "name": "Bellissimo",
+      "zusatz": "",
+      "badge": "",
+      "bild": {
+        "src": "/img/bellissimo.jpg",
+        "alt": "Hengst Bellissimo, Rappe, an der Hand",
+        "pos": "60% 50%"
+      },
+      "geboren": "2006",
+      "stockmass": "1,64",
+      "hlp": "6,84",
+      "hlpLabel": "HLP 50-Tage-Test",
+      "abstammung": "V: Belluno v. Balfour xx, M: Klara v. Weltenburg",
+      "text": "Natursprung auf Gut Feuerschwendt 2, 94154 Neukirchen vorm Wald.",
+      "kontaktName": "Philip Degenhardt",
+      "kontaktTelefon": "0170 1613019"
+    },
+    {
+      "slug": "wenzl",
+      "name": "Wenzl",
+      "zusatz": "(Rott.)",
+      "badge": "",
+      "bild": {
+        "src": "/img/wenzl.jpg",
+        "alt": "Hengst Wenzl, Rappe, in der Reithalle",
+        "pos": "62% 50%"
+      },
+      "geboren": "2001",
+      "stockmass": "1,64",
+      "hlp": "7,93",
+      "hlpLabel": "HLP",
+      "abstammung": "von Weltenburg von Wendekönig",
+      "text": "TG. Ansprechpartner ist Zuchtbeauftragter Lukas Funke.",
+      "kontaktName": "Lukas Funke",
+      "kontaktTelefon": "0176 32310447"
+    }
+  ],
+  "fremdhengste": "Schweres Warmblut Moritzburg oder Alt-Oldenburger nur nach Rücksprache mit Zuchtleiter Thorsten Große-Freese oder Zuchtbeauftragtem Lukas Funke.",
+  "beitraege": [
+    {
+      "slug": "endlich-wieder-zuchtschau-in-pfarrkirchen",
+      "titel": "Endlich wieder Zuchtschau in Pfarrkirchen",
+      "datum": "2026-08-19",
+      "kategorie": "Zuchtschau",
+      "bild": {
+        "src": "/img/fohlen.jpg",
+        "alt": "Fohlen im Galopp bei der Zuchtschau",
+        "pos": "50% 40%"
+      },
+      "teaser": "Wesenstest, Stutbucheintragung, Prämienfohlen Mimi und ein Schauprogramm bis zum original „Laufwagerl“.",
+      "absaetze": [
+        "Wesenstest und Stutbucheintragung für Espenlaub und Landrose, Prämienfohlen Mimi und ein Schauprogramm bis hin zur Stute Malve vor dem original „Laufwagerl“.",
+        "Beispieltext: Der vollständige Beitrag wird beim Umzug von der alten Website übernommen."
+      ],
+      "bilder": [
+        {
+          "src": "/img/g1.jpg",
+          "alt": "Stute mit Fohlen im Trab"
+        },
+        {
+          "src": "/img/g2.jpg",
+          "alt": "Zweispänner mit Rottaler Rappen"
+        },
+        {
+          "src": "/img/g3.jpg",
+          "alt": "Reiterin auf einem Rottaler im Galopp"
+        },
+        {
+          "src": "/img/g4.jpg",
+          "alt": "Rottaler vor dem historischen Laufwagerl"
+        }
+      ]
+    },
+    {
+      "slug": "regionalverband-ndb-opf-ehrt-hengsthalter",
+      "titel": "Regionalverband Ndb./Opf. ehrt Hengsthalter",
+      "datum": "2026-04-07",
+      "kategorie": "Verband",
+      "bild": {
+        "src": "/img/ehrung.jpg",
+        "alt": "Bernd Rogge mit Urkunde",
+        "pos": "50% 30%"
+      },
+      "teaser": "Ehrung für Christiane Bauer-Dullinger und Bernd Rogge bei der JHV in Weihmichl.",
+      "absaetze": [
+        "Der neu gewählte Vorsitzende Franz Winklmaier und sein Vorgänger Hubert Berger ehrten unsere Junghengsthalter Christiane Bauer-Dullinger („Made in Oagn“) und Bernd Rogge („Eric“) bei der JHV in Weihmichl. Wir gratulieren ganz herzlich!"
+      ],
+      "bilder": []
+    },
+    {
+      "slug": "zwei-original-rottaler-hengste-gekoert",
+      "titel": "Zwei original Rottaler Hengste gekört",
+      "datum": "2026-03-03",
+      "kategorie": "Körung",
+      "bild": {
+        "src": "/img/koerung.jpg",
+        "alt": "Junghengst mit Körschärpe in der Olympia-Reithalle",
+        "pos": "50% 40%"
+      },
+      "teaser": "„Eric“ und „Made in Oagn“ in der Münchner Olympia-Reithalle gekört.",
+      "absaetze": [
+        "Am Freitag, 27.02.2026 wurden in der Münchner Olympia-Reithalle zwei Rottaler Junghengste gekört: „Eric“ (Fam. Rogge-Dichtl) und „Made in Oagn“ (Fam. Bauer-Dullinger). Wir gratulieren!"
+      ],
+      "bilder": []
+    }
+  ],
+  "termine": [
+    {
+      "datum": "2027-08-15",
+      "titel": "Zuchtschau Rottaler Pferd",
+      "ort": "Pfarrkirchen, Rennbahnstraße"
+    },
+    {
+      "datum": "2027-10-16",
+      "titel": "Jahreshauptversammlung",
+      "ort": "Forstnerwirt, Hotel, Stubn und Biergarten"
+    }
+  ],
+  "galerien": [
+    {
+      "slug": "zuchtschau-2024",
+      "titel": "Zuchtschau 2024",
+      "jahr": 2024,
+      "anzahl": 149,
+      "titelbild": {
+        "src": "/img/a2024.jpg",
+        "alt": "Zuchtschau 2024"
+      },
+      "bilder": [
+        {
+          "src": "/img/a2024.jpg",
+          "alt": "Zuchtschau 2024"
+        }
+      ]
+    },
+    {
+      "slug": "zuchtschau-2023",
+      "titel": "Zuchtschau 2023",
+      "jahr": 2023,
+      "anzahl": 222,
+      "titelbild": {
+        "src": "/img/a2023.jpg",
+        "alt": "Zuchtschau 2023"
+      },
+      "bilder": [
+        {
+          "src": "/img/a2023.jpg",
+          "alt": "Zuchtschau 2023"
+        }
+      ]
+    },
+    {
+      "slug": "zuchtschau-2021",
+      "titel": "Zuchtschau 2021",
+      "jahr": 2021,
+      "anzahl": 176,
+      "titelbild": {
+        "src": "/img/a2021.jpg",
+        "alt": "Zuchtschau 2021"
+      },
+      "bilder": [
+        {
+          "src": "/img/a2021.jpg",
+          "alt": "Zuchtschau 2021"
+        }
+      ]
+    },
+    {
+      "slug": "zuchtschau-2019",
+      "titel": "Zuchtschau 2019",
+      "jahr": 2019,
+      "anzahl": 56,
+      "titelbild": {
+        "src": "/img/a2019.jpg",
+        "alt": "Zuchtschau 2019"
+      },
+      "bilder": [
+        {
+          "src": "/img/a2019.jpg",
+          "alt": "Zuchtschau 2019"
+        }
+      ]
+    }
+  ],
+  "vorstand": [
+    {
+      "amt": "1. Vorstand",
+      "name": "Bernhard Käß"
+    },
+    {
+      "amt": "2. Vorstand",
+      "name": "Hans Zitzelsberger"
+    },
+    {
+      "amt": "Kassenwartin",
+      "name": "Nicole Münchmeier"
+    },
+    {
+      "amt": "Schriftführerin",
+      "name": "Bettina Schieder"
+    },
+    {
+      "amt": "Sportbeauftragte",
+      "name": "Judith Ammering"
+    },
+    {
+      "amt": "Zuchtbeauftragter",
+      "name": "Lukas Funke"
+    }
+  ],
+  "verkauf": [
+    {
+      "name": "Harry Ammering",
+      "telefon": "0160 7755014",
+      "email": "Ammering@lago-a3.de"
+    },
+    {
+      "name": "Familie Gerstner",
+      "telefon": "0170 1635292",
+      "email": "alex.gerstner@gmx.net"
+    },
+    {
+      "name": "Bernhard Käß",
+      "telefon": "0170 5866029",
+      "email": "bernhard.kaess@kaess-bau.de"
+    },
+    {
+      "name": "Max Müller",
+      "telefon": "0170 7975976",
+      "email": "maxchrmueller@aol.com"
+    }
+  ],
+  "fanartikel": [
+    {
+      "titel": "Fanartikel in Silber",
+      "artikel": [
+        "Hoodies",
+        "Polo-Shirts",
+        "Tassen",
+        "Trinkflaschen"
+      ],
+      "kontaktName": "Nicole Münchmeier",
+      "kontaktTelefon": "0151 29438569"
+    },
+    {
+      "titel": "Fanartikel in Gold",
+      "artikel": [
+        "Hoodies",
+        "Polo-Shirts",
+        "Tassen",
+        "Trinkflaschen"
+      ],
+      "kontaktName": "Nicole Münchmeier",
+      "kontaktTelefon": "0151 29438569"
+    }
+  ],
+  "links": [
+    {
+      "titel": "Landesverband Bayerischer Pferdezüchter",
+      "url": "https://www.bayerns-pferde.de/"
+    },
+    {
+      "titel": "Gesellschaft zur Erhaltung alter und gefährdeter Haustierrassen",
+      "url": "http://www.g-e-h.de/"
+    },
+    {
+      "titel": "Reit- und Fahrverein Sankt Georg Frankenpfalz",
+      "url": "http://www.rfv-frankenpfalz.de/"
+    },
+    {
+      "titel": "Vor-die-Linse.de und The Pixel Nomad",
+      "url": "https://vor-die-linse.de/"
+    },
+    {
+      "titel": "Bayerischer Reit- und Fahrverein",
+      "url": "http://www.brfv.de/"
+    }
+  ]
+}

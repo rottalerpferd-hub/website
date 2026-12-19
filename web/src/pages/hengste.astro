@@ -1,0 +1,51 @@
+---
+import Basis from '../layouts/Basis.astro'
+import Seitenkopf from '../components/Seitenkopf.astro'
+import {hengste, einstellungen, telLink} from '../lib/inhalte'
+const liste = await hengste()
+const e = await einstellungen()
+---
+<Basis titel="Hengste" aktiv="hengste" beschreibung="Die original Rottaler Hengste der aktuellen Decksaison mit Abstammung, Maßen und Ansprechpartnern.">
+  <Seitenkopf label="Decksaison" titel="Die Rottaler" akzent="Hengste" text="Diese original Rottaler Hengste stehen in der Saison zur Verfügung. Bitte wenden Sie sich direkt an die genannten Ansprechpartner." />
+  <div class="w">
+    {liste.map((h) => {
+      const werte = [
+        h.geboren && {wert: h.geboren, label: 'Geboren'},
+        h.stockmass && {wert: h.stockmass, label: 'Stockmaß in m'},
+        h.hlp && {wert: h.hlp, label: h.hlpLabel || 'HLP', hell: true},
+      ].filter(Boolean) as {wert: string; label: string; hell?: boolean}[]
+      return (
+        <article id={h.slug} class="zeile hengst">
+          <div class="rahmen" style="aspect-ratio: 4 / 3"><img class="ph" src={h.bild.src} alt={h.bild.alt} style={h.bild.pos ? `object-position: ${h.bild.pos}` : undefined} loading="lazy"></div>
+          <div>
+            {h.badge && <span class="lbl badge" style="margin-bottom: 20px">{h.badge}</span>}
+            <h2 class="serif" style="margin-bottom: 10px; font-size: clamp(48px, 5vw, 76px); line-height: .95">{h.name} {h.zusatz && <span style="font-size: .45em">{h.zusatz}</span>}</h2>
+            {h.abstammung && <p class="mute" style="margin-bottom: 32px; font-size: 18px; font-family: var(--serif); font-style: italic">{h.abstammung}</p>}
+            {werte.length > 0 && (
+              <div class="werte">
+                {werte.map((w) => <div><div class="serif" style={`font-size: 56px; line-height: .95${w.hell ? '; color: var(--hell)' : ''}`}>{w.wert}</div><p class="lbl" style="margin-top: 10px">{w.label}</p></div>)}
+              </div>
+            )}
+            {h.text && <p class="mute" style="margin-bottom: 28px">{h.text}</p>}
+            {h.kontaktTelefon && <a href={telLink(h.kontaktTelefon)} class="btn btn-p">{h.kontaktName ? `${h.kontaktName} anrufen` : 'Anrufen'}</a>}
+            {h.kontaktTelefon && <p class="mute" style="margin-top: 12px; font-size: 15px">{h.kontaktTelefon}</p>}
+          </div>
+        </article>
+      )
+    })}
+  </div>
+  {e.fremdhengste && (
+    <section class="w" style="padding-top: 96px; padding-bottom: 128px">
+      <div class="flaeche" style="border-left: 3px solid var(--blau); padding: 36px 40px; max-width: 900px">
+        <p class="lbl" style="margin-bottom: 14px">Fremdhengste</p>
+        <p class="serif" style="font-size: 26px; line-height: 1.35">{e.fremdhengste}</p>
+      </div>
+    </section>
+  )}
+</Basis>
+<style>
+  .hengst { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr)); gap: 40px 72px; padding: 56px 0; align-items: center; scroll-margin-top: 80px; }
+  .werte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-bottom: 32px; }
+  .werte > div { padding: 20px 16px 0 0; }
+  @media (max-width: 700px) { .werte .serif { font-size: 40px !important; } }
+</style>

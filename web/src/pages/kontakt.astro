@@ -1,0 +1,40 @@
+---
+import Basis from '../layouts/Basis.astro'
+import Seitenkopf from '../components/Seitenkopf.astro'
+import {einstellungen} from '../lib/inhalte'
+const e = await einstellungen()
+const formspree = import.meta.env.PUBLIC_FORMSPREE_ID as string | undefined
+---
+<Basis titel="Kontakt">
+  <Seitenkopf label="Kontakt" titel="Schreiben" akzent="Sie uns" text="Fragen zur Zucht, zu den Hengsten oder zur Mitgliedschaft? Wir melden uns." />
+  <section class="w zwei" style="padding-bottom: 128px; align-items: start">
+    <form class="formular" method="POST" action={formspree ? `https://formspree.io/f/${formspree}` : undefined}>
+      {!formspree && <p class="lbl" style="color: var(--hell)">Formular noch nicht verbunden (PUBLIC_FORMSPREE_ID fehlt)</p>}
+      <div class="paar">
+        <label>Vorname<input name="vorname" autocomplete="given-name" required></label>
+        <label>Nachname<input name="nachname" autocomplete="family-name" required></label>
+      </div>
+      <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Telefon (optional)<input name="telefon" type="tel" autocomplete="tel"></label>
+      <label>Nachricht<textarea name="nachricht" rows="6" required></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display: none">
+      <button class="btn btn-p" type="submit" disabled={!formspree}>Nachricht senden</button>
+      <p class="mute" style="font-size: 14px">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+    </form>
+    <div>
+      <p class="lbl" style="margin-bottom: 14px">Förderkreis</p>
+      <p class="serif" style="font-size: 26px; line-height: 1.35">{e.verein.name}</p>
+      <p class="mute" style="margin-top: 12px">1. Vorsitzender {e.verein.vorsitz}<br>{e.verein.strasse}<br>{e.verein.ort}</p>
+      <p style="margin-top: 20px"><a href={`mailto:${e.verein.email}`}>{e.verein.email}</a><br>{e.verein.telefon}</p>
+    </div>
+  </section>
+</Basis>
+<style>
+  .formular { display: flex; flex-direction: column; gap: 20px; }
+  .paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 20px; }
+  label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-stretch: 75%; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  input, textarea { font: 17px/1.5 var(--sans); color: #fff; background: var(--surf); border: 1px solid var(--line); border-radius: 0; padding: 14px 16px; letter-spacing: 0; text-transform: none; }
+  input:focus, textarea:focus { outline: 2px solid var(--hell); outline-offset: 0; border-color: transparent; }
+  button[disabled] { opacity: .5; cursor: not-allowed; }
+  .formular .btn { align-self: flex-start; }
+</style>

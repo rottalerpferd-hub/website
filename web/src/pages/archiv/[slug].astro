@@ -1,0 +1,17 @@
+---
+import Basis from '../../layouts/Basis.astro'
+import Galerie from '../../components/Galerie.astro'
+import {galerien} from '../../lib/inhalte'
+
+export async function getStaticPaths() {
+  return (await galerien()).map((g) => ({params: {slug: g.slug}, props: {g}}))
+}
+const {g} = Astro.props
+---
+<Basis titel={g.titel} aktiv="archiv">
+  <section class="w" style="padding-top: 112px; padding-bottom: 48px">
+    <p class="lbl" style="margin-bottom: 20px"><a href="/archiv/" style="color: var(--mute)">Archiv</a> / {g.anzahl} Fotos</p>
+    <h1 class="serif h1">{g.titel}</h1>
+  </section>
+  <section class="w" style="padding-bottom: 128px"><Galerie bilder={g.bilder} /></section>
+</Basis>

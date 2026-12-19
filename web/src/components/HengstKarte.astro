@@ -1,0 +1,16 @@
+---
+import {klein, type Hengst} from '../lib/inhalte'
+interface Props { h: Hengst }
+const {h} = Astro.props
+const b = klein(h.bild, 900)
+---
+<a href={`/hengste/#${h.slug}`} class="karte">
+  <div class="rahmen" style="aspect-ratio: 3 / 4; position: relative">
+    <img class="ph" src={b.src} alt={b.alt} style={b.pos ? `object-position: ${b.pos}` : undefined} loading="lazy">
+    {h.badge && <span class="lbl badge" style="position: absolute; left: 14px; top: 14px">{h.badge}</span>}
+  </div>
+  <p class="serif" style="margin: 18px 0 6px; font-size: 32px; line-height: 1.1">{h.name} {h.zusatz && <span style="font-size: 20px">{h.zusatz}</span>}</p>
+  <p class="mute" style="font-size: 15px; line-height: 1.5">
+    {[h.geboren, h.stockmass && `${h.stockmass} m`, h.hlp && `HLP ${h.hlp}`].filter(Boolean).join(', ')}<br>{h.abstammung}
+  </p>
+</a>

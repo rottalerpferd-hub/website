@@ -1,0 +1,91 @@
+---
+import {einstellungen} from '../lib/inhalte'
+import '../styles/global.css'
+
+interface Props { titel?: string; beschreibung?: string; aktiv?: string }
+const {titel, beschreibung = 'Freunde und Förderer des Rottaler Pferdes e. V.: Erhaltungszucht des Rottaler Pferdes, Hengste, Termine und Zuchtschau.', aktiv = ''} = Astro.props
+const e = await einstellungen()
+const seitenTitel = titel ? `${titel} | Rottaler Pferd` : 'Rottaler Pferd | Freunde und Förderer des Rottaler Pferdes e. V.'
+
+const menue = [
+  {href: '/aktuelles/', text: 'Aktuelles', key: 'aktuelles'},
+  {href: '/termine/', text: 'Termine', key: 'termine'},
+  {href: '/hengste/', text: 'Hengste', key: 'hengste'},
+  {href: '/verkaufspferde/', text: 'Verkaufspferde', key: 'verkauf'},
+  {href: '/archiv/', text: 'Archiv', key: 'archiv'},
+  {href: '/fanartikel/', text: 'Fanartikel', key: 'fanartikel'},
+  {href: '/#verein', text: 'Verein', key: 'verein'},
+]
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{seitenTitel}</title>
+<meta name="description" content={beschreibung}>
+<link rel="icon" type="image/png" href="/img/logo-weiss.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="w kopf-innen">
+    <a href="/" class="marke">
+      <img src="/img/logo-weiss.png" alt="" width="24" height="38">
+      <span>Rottaler Pferd</span>
+    </a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue">
+      <span class="menue-striche" aria-hidden="true"></span><span class="lbl">Menü</span>
+    </button>
+    <nav id="hauptmenue" class="nav" aria-label="Hauptnavigation">
+      {menue.map((m) => (
+        <a href={m.href} aria-current={aktiv === m.key ? 'page' : undefined}>{m.text}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt"><slot /></main>
+
+<footer class="fuss">
+  <div class="w fuss-raster">
+    <div><img src="/img/logo-weiss.png" alt="Rottaler Pferd" width="50" height="80"></div>
+    <div>
+      <p class="lbl hell">Förderkreis</p>
+      <p>{e.verein.name}<br>1. Vorsitzender {e.verein.vorsitz}<br>{e.verein.strasse}<br>{e.verein.ort}</p>
+    </div>
+    <div>
+      <p class="lbl hell">Kontakt</p>
+      <p><a href={`mailto:${e.verein.email}`}>{e.verein.email}</a><br>{e.verein.telefon}</p>
+    </div>
+    <nav aria-label="Zucht" class="fuss-links">
+      <p class="lbl hell">Zucht</p>
+      <a href="/hengste/">Hengste</a><a href="/verkaufspferde/">Verkaufspferde</a><a href="/archiv/">Archiv</a>
+    </nav>
+    <nav aria-label="Verein" class="fuss-links">
+      <p class="lbl hell">Verein</p>
+      <a href="/fanartikel/">Fanartikel</a><a href="/links/">Links</a><a href="/kontakt/">Kontakt</a>
+      {e.instagram && <a href={e.instagram} rel="noopener">Instagram</a>}
+      {e.facebook && <a href={e.facebook} rel="noopener">Facebook</a>}
+    </nav>
+  </div>
+  <div class="w fuss-unten">
+    <span>© {new Date().getFullYear()} Freunde und Förderer des Rottaler Pferdes. {e.fotoNachweis}</span>
+    <span class="fuss-recht"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script>
+  const knopf = document.querySelector<HTMLButtonElement>('.menue-knopf')
+  const kopf = document.querySelector('.kopf')
+  knopf?.addEventListener('click', () => {
+    const offen = knopf.getAttribute('aria-expanded') === 'true'
+    knopf.setAttribute('aria-expanded', String(!offen))
+    kopf?.classList.toggle('offen', !offen)
+  })
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+---
+import Basis from '../layouts/Basis.astro'
+import Seitenkopf from '../components/Seitenkopf.astro'
+import {einstellungen} from '../lib/inhalte'
+const e = await einstellungen()
+---
+<Basis titel="Datenschutz">
+  <Seitenkopf titel="Datenschutzerklärung" />
+  <section class="w prosa" style="padding-bottom: 128px">
+    {e.datenschutzHtml
+      ? <Fragment set:html={e.datenschutzHtml} />
+      : <p>Die Datenschutzerklärung wird in Sanity unter „Allgemeine Einstellungen → Verein und Impressum“ eingetragen.</p>}
+  </section>
+</Basis>

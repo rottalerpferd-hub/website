@@ -1,0 +1,28 @@
+---
+import Basis from '../layouts/Basis.astro'
+import Seitenkopf from '../components/Seitenkopf.astro'
+import {fanartikel, telLink} from '../lib/inhalte'
+const liste = await fanartikel()
+---
+<Basis titel="Fanartikel" aktiv="fanartikel">
+  <Seitenkopf label="Fanartikel" titel="Rottaler" akzent="zum Anziehen" text="Hoodies, Polo-Shirts, Tassen und Trinkflaschen mit dem Rottaler Wappen. Bestellung per Telefon." />
+  <section class="w" style="padding-bottom: 128px">
+    <div class="raster" style="--min: 380px">
+      {liste.map((f) => (
+        <div class="flaeche" style="padding: 40px">
+          {f.bild && <div class="rahmen" style="aspect-ratio: 4 / 3; margin: -40px -40px 32px"><img class="ph" src={f.bild.src} alt={f.bild.alt} loading="lazy"></div>}
+          <h2 class="serif" style="font-size: 40px; line-height: 1.05; margin-bottom: 24px">{f.titel}</h2>
+          <ul class="artikel">{f.artikel.map((a) => <li>{a}</li>)}</ul>
+          {f.kontaktTelefon && <>
+            <p class="lbl" style="margin: 28px 0 8px">Erhältlich bei {f.kontaktName}</p>
+            <a href={telLink(f.kontaktTelefon)} class="btn btn-p">{f.kontaktTelefon}</a>
+          </>}
+        </div>
+      ))}
+    </div>
+  </section>
+</Basis>
+<style>
+  .artikel { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .artikel li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+</style>

@@ -1,0 +1,194 @@
+---
+import Basis from '../layouts/Basis.astro'
+import HengstKarte from '../components/HengstKarte.astro'
+import BeitragKarte from '../components/BeitragKarte.astro'
+import TerminListe from '../components/TerminListe.astro'
+import {einstellungen, hengste, beitraege, termine, vorstand, galerien, klein} from '../lib/inhalte'
+
+const e = await einstellungen()
+const alleHengste = await hengste()
+const neueste = (await beitraege()).slice(0, 3)
+const naechste = (await termine()).slice(0, 3)
+const leute = await vorstand()
+
+// Collage: Bilder aus dem neuesten Beitrag mit Galerie, sonst aus der neuesten Galerie
+const mitBildern = (await beitraege()).find((b) => b.bilder.length >= 4)
+const neuesteGalerie = (await galerien())[0]
+const collage = (mitBildern?.bilder ?? neuesteGalerie?.bilder ?? []).slice(0, 5).map((b, i) => klein(b, i === 0 ? 1400 : 700))
+const collageZiel = mitBildern ? `/aktuelles/${mitBildern.slug}/` : '/archiv/'
+const collageLabel = mitBildern ? mitBildern.titel : neuesteGalerie?.titel
+---
+<Basis>
+
+<!-- Titelbild -->
+<section class="hero">
+  <img class="ph" src={e.heroBild.src} alt={e.heroBild.alt} style={`position: absolute; inset: 0; object-position: ${e.heroBild.pos ?? '35% 30%'}`} fetchpriority="high">
+  <div class="hero-verlauf" aria-hidden="true"></div>
+  <div class="w hero-inhalt">
+    <div style="max-width: 620px">
+      <img class="r1" src="/img/logo-weiss.png" alt="" width="44" height="70" style="display: block; margin-bottom: 28px">
+      <p class="lbl r1" style="margin-bottom: 20px; color: #fff">Freunde und Förderer des Rottaler Pferdes e.&nbsp;V.</p>
+      <h1 class="serif r2" style="font-size: clamp(52px, 6.4vw, 96px); line-height: .95">Das Rottaler Pferd. <em>Kraft aus dem Rottal.</em></h1>
+      <p class="r3" style="margin-top: 28px; max-width: 560px; font-size: 19px; line-height: 1.55; color: var(--text-hell)">{e.heroUntertitel}</p>
+      <div class="r4" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px">
+        <a href="#rasse" class="btn btn-p">Die Rasse kennenlernen</a>
+        <a href="/hengste/" class="btn btn-o">Die Hengste</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Die Rasse -->
+<section id="rasse" class="w zwei" style="padding-top: 136px; padding-bottom: 96px">
+  <figure style="margin: 0">
+    <div class="rahmen" style="aspect-ratio: 4 / 5"><img class="ph" src="/img/statue.jpg" alt="Bronzestatue eines Rottaler Pferdes vor dem Rathaus in Pfarrkirchen" style="object-position: 30% 50%" loading="lazy"></div>
+    <figcaption class="lbl" style="margin-top: 14px">Das Rottaler Pferd vor dem Rathaus in Pfarrkirchen</figcaption>
+  </figure>
+  <div>
+    <p class="lbl" style="margin-bottom: 24px">Die Rasse</p>
+    <h2 class="serif" style="margin-bottom: 32px; font-size: clamp(40px, 4.4vw, 64px); line-height: 1.02">Eine Erhaltungszucht, <em>getragen von 90&nbsp;Mitgliedern.</em></h2>
+    <p class="mute" style="margin-bottom: 18px">Die Rottaler Zucht erhält die original Rottaler Mutterlinie aus dem Stutbuch von 1907, erneuert 1994. Anerkannt werden alle bis 1963 in Bayern eingetragenen Abstammungen; das Stutbuch betreut der Regionalverband Niederbayern-Oberpfalz.</p>
+    <p class="mute">Schwerpunkt der Zucht sind Niederbayern, die Oberpfalz und Franken. Die Züchter zeigen ihre Pferde in Schauprogrammen, etwa auf der <span style="color: #fff">Grünen Woche</span> in Berlin oder der <span style="color: #fff">Pferd International</span> in München.</p>
+  </div>
+</section>
+
+<!-- Zahlen -->
+<section aria-label="Bestand" class="w" style="padding-bottom: 136px">
+  <div class="zahlen">
+    {e.zahlen.map((z) => (
+      <div style="padding: 28px 24px 0 0">
+        <div class="serif" style={`font-size: clamp(72px, 8vw, 104px); line-height: .9${z.hervorheben ? '; color: var(--hell); font-style: italic' : ''}`}>{z.wert}</div>
+        <p class="lbl" style="margin-top: 16px">{z.label}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- Zuchtziel -->
+<section class="flaeche">
+  <div class="w zwei" style="padding-top: 120px; padding-bottom: 120px; align-items: start">
+    <div class="klebend">
+      <p class="lbl" style="margin-bottom: 24px">Rassebeschreibung</p>
+      <h2 class="serif" style="margin-bottom: 32px; font-size: clamp(40px, 4.4vw, 64px); line-height: 1.02">Das <em>Zuchtziel</em></h2>
+      <div class="rahmen" style="aspect-ratio: 3 / 2"><img class="ph" src="/img/stute.jpg" alt="Rottaler Stute bei der Zuchtschau, Porträt" style="object-position: 30% 30%" loading="lazy"></div>
+    </div>
+    <dl class="zuchtziel">
+      <dt class="lbl">Rasse</dt><dd>Rottaler, edles kräftiges Warmblut</dd>
+      <dt class="lbl">Bestmaße</dt><dd>Stockmaß 160–165&nbsp;cm, Röhrbein 22&nbsp;cm, Brustumfang 200&nbsp;cm</dd>
+      <dt class="lbl">Farben</dt><dd>Möglichst gedeckt, wenig Bein- und Kopfabzeichen</dd>
+      <dt class="lbl">Gebäude</dt><dd>Kopf edel, breit, ausdrucksvoll. Hals breit angesetzt, leicht im Genick. Breite, tiefe Brust, gut bemuskelte Kruppe.</dd>
+      <dt class="lbl">Fundament</dt><dd>Kräftig und trocken, gut ausgeprägte Gelenke, korrekt</dd>
+      <dt class="lbl">Bewegung</dt><dd>Schwungvolle, raumgreifende Gänge</dd>
+      <dt class="lbl">Merkmale</dt><dd>Hervorragend in Temperament, Gesundheit, Fruchtbarkeit und Langlebigkeit</dd>
+      <dt class="lbl">Einsatz</dt><dd>Umgänglich, robust, stark und leistungsbereit für Reiten, Fahren und Zug. Bei allen Rottalern werden Wesenstests durchgeführt.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- Farbband -->
+<section style="background: var(--blau)">
+  <div class="w zwei" style="padding-top: 104px; padding-bottom: 104px; align-items: end; gap: 32px 96px">
+    <h2 class="serif" style="font-size: clamp(44px, 5.4vw, 80px); line-height: .98">Vom Aussterben <em>bedroht.</em></h2>
+    <p style="font-size: 19px">Das Rottaler Pferd steht auf der Roten Liste der GEH, der Gesellschaft zur Erhaltung alter und gefährdeter Haustierrassen. Jede Stute, jedes Fohlen zählt.</p>
+  </div>
+</section>
+
+<!-- Hengste -->
+<section class="w abschnitt">
+  <div class="kopfzeile">
+    <div><p class="lbl" style="margin-bottom: 20px">Decksaison</p><h2 class="serif h2">Die <em>Hengste</em></h2></div>
+    <a href="/hengste/" class="btn btn-o">Alle Hengste</a>
+  </div>
+  <div class="raster">{alleHengste.map((h) => <HengstKarte h={h} />)}</div>
+</section>
+
+<!-- Zuchtschau-Collage -->
+{collage.length >= 5 && (
+  <section style="border-top: 1px solid var(--line)">
+    <div class="w" style="padding-top: 120px; padding-bottom: 120px">
+      <div class="kopfzeile">
+        <div><p class="lbl" style="margin-bottom: 20px">{collageLabel}</p><h2 class="serif h2">Die <em>Zuchtschau</em></h2></div>
+        <a href={collageZiel} class="btn btn-o">Alle Bilder</a>
+      </div>
+      <div class="collage">
+        {collage.map((b) => <div class="rahmen"><img class="ph" src={b.src} alt={b.alt} loading="lazy"></div>)}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- Aktuelles -->
+<section class="flaeche">
+  <div class="w abschnitt">
+    <div class="kopfzeile">
+      <h2 class="serif h2">Aktuelles</h2>
+      <a href="/aktuelles/" class="btn btn-o">Alle Beiträge</a>
+    </div>
+    <div class="raster" style="--min: 340px">{neueste.map((b) => <BeitragKarte b={b} />)}</div>
+  </div>
+</section>
+
+<!-- Termine -->
+<section id="termine" class="w abschnitt">
+  <div class="kopfzeile"><h2 class="serif h2">Termine</h2><a href="/termine/" class="btn btn-o">Alle Termine</a></div>
+  <TerminListe termine={naechste} />
+</section>
+
+<!-- Vorstand -->
+<section id="verein" class="w" style="padding-bottom: 136px">
+  <p class="lbl" style="margin-bottom: 20px">Der Verein</p>
+  <h2 class="serif h3" style="margin-bottom: 48px">Die <em>Vorstandschaft</em></h2>
+  <div class="vorstand">
+    {leute.map((p) => (
+      <div><p class="lbl" style="margin-bottom: 8px">{p.amt}</p><p class="serif" style="font-size: 26px">{p.name}</p></div>
+    ))}
+  </div>
+</section>
+
+<!-- Mitglied werden -->
+<section id="mitglied" class="mitglied">
+  <img class="ph" src={e.mitgliedBild.src} alt={e.mitgliedBild.alt} style={`position: absolute; inset: 0; object-position: ${e.mitgliedBild.pos ?? '30% 40%'}`} loading="lazy">
+  <div class="mitglied-verlauf" aria-hidden="true"></div>
+  <div class="w mitglied-inhalt">
+    <div style="max-width: 500px; padding: 96px 0">
+      <h2 class="serif" style="margin-bottom: 20px; font-size: clamp(40px, 4.4vw, 60px); line-height: 1.02">Sie wollen auch ein <em>Rottaler</em> werden?</h2>
+      <p style="margin-bottom: 36px; color: var(--text-hell)">Als Mitglied im Förderkreis helfen Sie, diese historische bayerische Rasse zu erhalten.</p>
+      {e.aufnahmeantrag && <a href={e.aufnahmeantrag} class="btn btn-p">Aufnahmeantrag herunterladen</a>}
+    </div>
+  </div>
+</section>
+
+</Basis>
+
+<style>
+  .hero { position: relative; min-height: min(820px, 92vh); display: flex; align-items: flex-end; overflow: hidden; }
+  .hero-verlauf { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,19,21,0) 30%, rgba(17,19,21,.6) 55%, rgba(17,19,21,.9) 100%), linear-gradient(180deg, rgba(17,19,21,0) 70%, rgba(17,19,21,.9) 100%); }
+  .hero-inhalt { position: relative; width: 100%; padding-bottom: 96px; display: flex; justify-content: flex-end; }
+  .zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); border-top: 1px solid var(--line); }
+  .klebend { position: sticky; top: 100px; }
+  .zuchtziel { margin: 0; display: grid; grid-template-columns: minmax(110px, .7fr) minmax(0, 2.3fr); column-gap: 24px; line-height: 1.5; border-top: 1px solid var(--line); }
+  .zuchtziel dt { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .zuchtziel dd { margin: 0; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .collage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 12px; }
+  .collage > :first-child { grid-column: span 2; grid-row: span 2; }
+  .vorstand { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); border-top: 1px solid var(--line); }
+  .vorstand > div { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); }
+  .mitglied { position: relative; overflow: hidden; }
+  .mitglied-verlauf { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,19,21,0) 25%, rgba(17,19,21,.88) 62%); }
+  .mitglied-inhalt { position: relative; min-height: 600px; display: flex; align-items: center; justify-content: flex-end; }
+
+  @media (max-width: 900px) {
+    .klebend { position: static; }
+    .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 160px; }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: 88vh; }
+    .hero-verlauf { background: linear-gradient(180deg, rgba(17,19,21,.1) 20%, rgba(17,19,21,.75) 55%, rgba(17,19,21,.97) 100%); }
+    .hero-inhalt { padding-bottom: 56px; }
+    .mitglied-verlauf { background: linear-gradient(180deg, rgba(17,19,21,.2) 0%, rgba(17,19,21,.9) 55%); }
+    .mitglied-inhalt { align-items: flex-end; min-height: 560px; }
+    .zuchtziel { grid-template-columns: 1fr; }
+    .zuchtziel dt { padding: 18px 0 0; border-bottom: 0; }
+    .zuchtziel dd { padding: 6px 0 18px; }
+  }
+</style>

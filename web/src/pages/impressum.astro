@@ -1,0 +1,14 @@
+---
+import Basis from '../layouts/Basis.astro'
+import Seitenkopf from '../components/Seitenkopf.astro'
+import {einstellungen} from '../lib/inhalte'
+const e = await einstellungen()
+---
+<Basis titel="Impressum">
+  <Seitenkopf titel="Impressum" />
+  <section class="w prosa" style="padding-bottom: 128px">
+    <p>{e.verein.name}<br>vertreten durch den 1. Vorsitzenden {e.verein.vorsitz}<br>{e.verein.strasse}<br>{e.verein.ort}</p>
+    <p>E-Mail: <a href={`mailto:${e.verein.email}`}>{e.verein.email}</a><br>Telefon: {e.verein.telefon}</p>
+    <p>{e.fotoNachweis}</p>
+  </section>
+</Basis>

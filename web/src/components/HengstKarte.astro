@@ -5,7 +5,7 @@ const {h} = Astro.props
 const b = klein(h.bild, 900)
 ---
 <a href={`/hengste/#${h.slug}`} class="karte">
-  <div class="rahmen" style="aspect-ratio: 3 / 4; position: relative">
+  <div class="rahmen" style="aspect-ratio: 4 / 3; position: relative">
     <img class="ph" src={b.src} alt={b.alt} style={b.pos ? `object-position: ${b.pos}` : undefined} loading="lazy">
     {h.badge && <span class="lbl badge" style="position: absolute; left: 14px; top: 14px">{h.badge}</span>}
   </div>

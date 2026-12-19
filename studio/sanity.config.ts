@@ -8,7 +8,7 @@ const EINZELNE = ['einstellungen']
 export default defineConfig({
   name: 'rottaler',
   title: 'Rottaler Pferd',
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'BITTE-EINTRAGEN',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID || '6jnpyjnu',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
   plugins: [
     structureTool({

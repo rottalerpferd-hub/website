@@ -12,7 +12,7 @@ export type Hengst = {
 }
 export type Beitrag = {
   slug: string; titel: string; datum: string; kategorie?: string; bild: Bild
-  teaser?: string; html: string; bilder: Bild[]
+  teaser?: string; html: string; bilder: Bild[]; video?: string; alteAdresse?: string
 }
 export type Termin = {datum: string; titel: string; ort?: string; uhrzeit?: string; beschreibung?: string}
 export type Galerie = {slug: string; titel: string; jahr: number; anzahl: number; titelbild: Bild; bilder: Bild[]}
@@ -29,6 +29,7 @@ const dataset = (import.meta.env.SANITY_DATASET as string | undefined) || 'produ
 const client = projectId ? createClient({projectId, dataset, apiVersion: '2025-01-01', useCdn: false}) : null
 
 export const nutztSanity = Boolean(client)
+const PLATZHALTER: Bild = {src: '/img/platzhalter.jpg', alt: ''}
 
 // ---- Bilder -------------------------------------------------------------
 const BILD = `{"src": asset->url, "alt": coalesce(alt, ""), hotspot}`
@@ -74,9 +75,10 @@ export async function hengste(): Promise<Hengst[]> {
 export async function beitraege(): Promise<Beitrag[]> {
   if (!client) return beispiel.beitraege.map((b) => ({...b, html: absaetzeZuHtml(b.absaetze)}))
   const liste = await client.fetch(`*[_type == "beitrag" && defined(slug.current)] | order(datum desc){
-    "slug": slug.current, titel, datum, kategorie, bild ${BILD}, teaser, inhalt, "bilder": coalesce(bilder[] ${BILD}, []) }`)
+    "slug": slug.current, titel, datum, kategorie, bild ${BILD}, teaser, inhalt, alteAdresse,
+    "video": video.asset->url, "bilder": coalesce(bilder[] ${BILD}, []) }`)
   return liste.map((b: any) => ({
-    ...b, bild: bild(b.bild), bilder: b.bilder.map((x: RohBild) => bild(x)),
+    ...b, bild: b.bild?.src ? bild(b.bild) : PLATZHALTER, bilder: b.bilder.map((x: RohBild) => bild(x)),
     html: b.inhalt ? toHTML(b.inhalt) : '',
   }))
 }

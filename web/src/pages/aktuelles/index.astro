@@ -2,7 +2,10 @@
 import Basis from '../../layouts/Basis.astro'
 import Seitenkopf from '../../components/Seitenkopf.astro'
 import {beitraege, datumLang, klein} from '../../lib/inhalte'
-const [neu, ...rest] = await beitraege()
+const [neu, ...weitere] = await beitraege()
+const rest = weitere.slice(0, 8)
+const aeltere = weitere.slice(8)
+const jahre = [...new Set(aeltere.map((b) => b.datum.slice(0, 4)))]
 ---
 <Basis titel="Aktuelles" aktiv="aktuelles">
   {neu && (
@@ -35,8 +38,31 @@ const [neu, ...rest] = await beitraege()
       })}
     </section>
   )}
+  {aeltere.length > 0 && (
+    <section class="w abschnitt" style="padding-top: 0">
+      <h2 class="serif h3" style="margin-bottom: 40px">Ältere <em>Beiträge</em></h2>
+      {jahre.map((j) => (
+        <div class="jahr">
+          <p class="serif jahrzahl">{j}</p>
+          <ul class="kurz">
+            {aeltere.filter((b) => b.datum.startsWith(j)).map((b) => (
+              <li><a href={`/aktuelles/${b.slug}/`}><span class="lbl">{datumLang(b.datum)}</span><span>{b.titel}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )}
 </Basis>
 <style>
+  .jahr { display: grid; grid-template-columns: 160px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .jahrzahl { font-size: 44px; line-height: 1; color: var(--hell); }
+  .kurz { list-style: none; margin: 0; padding: 0; }
+  .kurz a { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 12px 0; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .kurz li:last-child a { border-bottom: 0; }
+  .kurz a:hover span:last-child { color: var(--hell); }
+  .kurz .lbl { color: var(--mute); padding-top: 3px; }
+  @media (max-width: 720px) { .jahr { grid-template-columns: 1fr; gap: 8px; } .kurz a { grid-template-columns: 1fr; gap: 4px; } }
   .aufmacher { position: relative; min-height: min(680px, 85vh); display: flex; align-items: flex-end; overflow: hidden; }
   .aufmacher-verlauf { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,19,21,0) 35%, rgba(17,19,21,.95) 100%); }
   .eintrag { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px 56px; padding: 40px 0; align-items: center; }

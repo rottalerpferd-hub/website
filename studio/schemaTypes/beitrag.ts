@@ -6,10 +6,12 @@ export const beitrag = defineType({
   type: 'document',
   fields: [
     defineField({name: 'titel', title: 'Überschrift', type: 'string', validation: (r) => r.required()}),
-    defineField({name: 'slug', title: 'Adresse (wird aus der Überschrift erzeugt)', type: 'slug', options: {source: 'titel', maxLength: 80}, validation: (r) => r.required()}),
+    defineField({name: 'slug', title: 'Adresse (wird aus der Überschrift erzeugt)', type: 'slug', options: {source: 'titel', maxLength: 96}, validation: (r) => r.required()}),
+    defineField({name: 'alteAdresse', title: 'Adresse auf der alten Wix-Seite', type: 'string', readOnly: true, hidden: ({value}) => !value}),
     defineField({name: 'datum', title: 'Datum', type: 'date', initialValue: () => new Date().toISOString().slice(0, 10), validation: (r) => r.required()}),
     defineField({name: 'kategorie', title: 'Rubrik', type: 'string', options: {list: ['Zuchtschau', 'Körung', 'Verband', 'Verein', 'Termin']}}),
-    defineField({name: 'bild', title: 'Titelbild', type: 'bild', validation: (r) => r.required()}),
+    defineField({name: 'bild', title: 'Titelbild', type: 'bild'}),
+    defineField({name: 'video', title: 'Video (optional)', type: 'file', options: {accept: 'video/mp4'}}),
     defineField({name: 'teaser', title: 'Kurztext für die Übersicht', type: 'text', rows: 3, validation: (r) => r.max(240)}),
     defineField({
       name: 'inhalt', title: 'Text', type: 'array',

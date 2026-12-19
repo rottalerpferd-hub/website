@@ -1,0 +1,7 @@
+{
+  "name": "rottaler-migration",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node 2_nach_sanity.mjs" },
+  "dependencies": { "@sanity/client": "^7.0.0" }
+}

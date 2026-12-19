@@ -1,0 +1,5 @@
+node_modules/
+roh/seiten/
+roh/*.html
+roh/fan_*.jpg
+roh/lauf.log

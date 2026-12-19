@@ -16,7 +16,9 @@ const {b, weiter} = Astro.props
       <h1 class="serif" style="font-size: clamp(44px, 5.6vw, 80px); line-height: 1">{b.titel}</h1>
     </header>
     <div class="w" style="padding-bottom: 56px">
-      <div class="rahmen" style="aspect-ratio: 16 / 9"><img class="ph" src={b.bild.src} alt={b.bild.alt} style={b.bild.pos ? `object-position: ${b.bild.pos}` : undefined}></div>
+      {b.video
+        ? <video class="video" src={b.video} controls preload="metadata" playsinline poster={b.bild.src.includes('platzhalter') ? undefined : b.bild.src}></video>
+        : !b.bild.src.includes('platzhalter') && <div class="rahmen" style="aspect-ratio: 16 / 9"><img class="ph" src={b.bild.src} alt={b.bild.alt} style={b.bild.pos ? `object-position: ${b.bild.pos}` : undefined}></div>}
     </div>
     <div class="w" style="max-width: 1040px; padding-bottom: 96px">
       <div class="prosa" set:html={b.html} />
@@ -38,6 +40,7 @@ const {b, weiter} = Astro.props
   )}
 </Basis>
 <style>
+  .video { display: block; width: 100%; max-height: 80vh; background: #000; }
   .weiter { display: block; text-decoration: none; background: var(--surf); border-top: 1px solid var(--line); }
   .weiter:hover .serif { color: var(--hell); }
 </style>

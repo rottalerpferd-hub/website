@@ -48,3 +48,17 @@ damit vergangene Termine verschwinden.
 - Formspree-Formular anlegen und `PUBLIC_FORMSPREE_ID` setzen.
 - Datenschutzerklärung vom Verein in Sanity eintragen.
 - Domain rottalerpferd.de umstellen.
+
+## Übernahme von der alten Wix-Seite (einmalig, schon erledigt)
+
+Im Ordner `migration/`:
+
+1. `python -I 1_beitraege_lesen.py` liest alle Blogbeiträge von rottalerpferd.de nach `roh/beitraege.json`.
+   Die Galerie-Listen stehen in `roh/galerien.json` (aus den Wix-Seitendaten).
+2. `npm install && node 2_nach_sanity.mjs` lädt Bilder, Videos und das PDF hoch und schreibt alle Dokumente.
+   Braucht `SANITY_WRITE_TOKEN` in `studio/.env`. Das Skript kann gefahrlos erneut laufen:
+   Bereits hochgeladene Dateien merkt es sich in `roh/assets.json`, Dokumente werden mit festen IDs überschrieben.
+   **Achtung:** Ein erneuter Lauf überschreibt Änderungen, die inzwischen im Studio gemacht wurden.
+
+Alte Wix-Adressen (`/post/...`, `/blog`) leitet die erzeugte Datei `_redirects` auf die neuen Seiten um.
+Den Schreib-Token nach der Übernahme in sanity.io/manage wieder löschen.

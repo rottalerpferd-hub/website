@@ -8,8 +8,15 @@ export async function getStaticPaths() {
   return alle.map((b, i) => ({params: {slug: b.slug}, props: {b, weiter: alle[i + 1] ?? null}}))
 }
 const {b, weiter} = Astro.props
+const site = Astro.site ?? new URL('https://www.rottalerpferd.de')
+const artikel = {
+  '@type': 'NewsArticle', headline: b.titel, datePublished: b.datum, description: b.teaser || undefined,
+  image: b.bild.src.includes('platzhalter') ? undefined : [b.bild.src.split('?')[0] + '?w=1200&auto=format'],
+  publisher: {'@id': new URL('/#verein', site).href}, author: {'@id': new URL('/#verein', site).href},
+  mainEntityOfPage: new URL(`/aktuelles/${b.slug}/`, site).href,
+}
 ---
-<Basis titel={b.titel} aktiv="aktuelles" beschreibung={b.teaser}>
+<Basis titel={b.titel} aktiv="aktuelles" beschreibung={b.teaser} bild={b.bild} typ="article" daten={[artikel]}>
   <article>
     <header class="w" style="padding-top: 112px; padding-bottom: 48px; max-width: 1040px">
       <p class="lbl" style="margin-bottom: 20px"><a href="/aktuelles/" style="color: var(--mute)">Aktuelles</a> / {[b.kategorie, datumLang(b.datum)].filter(Boolean).join(', ')}</p>

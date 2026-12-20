@@ -4,8 +4,21 @@ import Seitenkopf from '../components/Seitenkopf.astro'
 import TerminListe from '../components/TerminListe.astro'
 import {termine} from '../lib/inhalte'
 const liste = await termine()
+const site = Astro.site ?? new URL('https://www.rottalerpferd.de')
+const uhr = (t?: string) => t?.match(/(\d{1,2})[:.](\d{2})/)
+const veranstaltungen = liste.map((t) => {
+  const u = uhr(t.uhrzeit)
+  return {
+    '@type': 'Event', name: t.titel, description: t.beschreibung || undefined,
+    startDate: u ? `${t.datum}T${u[1].padStart(2, '0')}:${u[2]}:00+02:00` : t.datum,
+    eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: t.ort ? {'@type': 'Place', name: t.ort, address: {'@type': 'PostalAddress', streetAddress: t.ort, addressCountry: 'DE'}} : undefined,
+    organizer: {'@id': new URL('/#verein', site).href},
+    url: new URL('/termine/', site).href,
+  }
+})
 ---
-<Basis titel="Termine" aktiv="termine">
+<Basis titel="Termine" aktiv="termine" beschreibung="Zuchtschau, Jahreshauptversammlung und weitere Termine des Förderkreises des Rottaler Pferdes." daten={veranstaltungen}>
   <Seitenkopf label="Veranstaltungen" titel="Die nächsten" akzent="Termine" />
   <section class="w" style="padding-bottom: 128px"><TerminListe termine={liste} /></section>
 </Basis>

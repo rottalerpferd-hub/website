@@ -1,12 +1,32 @@
 ---
-import {einstellungen} from '../lib/inhalte'
+import {einstellungen, telLink, type Bild} from '../lib/inhalte'
 import '../styles/schriften.css'
 import '../styles/global.css'
 
-interface Props { titel?: string; beschreibung?: string; aktiv?: string }
-const {titel, beschreibung = 'Freunde und Förderer des Rottaler Pferdes e. V.: Erhaltungszucht des Rottaler Pferdes, Hengste, Termine und Zuchtschau.', aktiv = ''} = Astro.props
+interface Props { titel?: string; beschreibung?: string; aktiv?: string; bild?: Bild; typ?: 'website' | 'article'; daten?: object[] }
+const {titel, beschreibung = 'Förderkreis des Rottaler Pferdes e. V.: Erhaltungszucht des Rottaler Pferdes, Hengste, Termine und Zuchtschau.', aktiv = '', bild, typ = 'website', daten = []} = Astro.props
 const e = await einstellungen()
-const seitenTitel = titel ? `${titel} | Rottaler Pferd` : 'Rottaler Pferd | Freunde und Förderer des Rottaler Pferdes e. V.'
+const seitenTitel = titel ? `${titel} | Rottaler Pferd` : 'Rottaler Pferd | Förderkreis des Rottaler Pferdes e. V.'
+const site = Astro.site ?? new URL('https://www.rottalerpferd.de')
+const kanonisch = new URL(Astro.url.pathname, site).href
+const absolut = (pfad: string) => new URL(pfad, site).href
+
+// Vorschaubild für Facebook, WhatsApp usw.: 1200 x 630, Sanity schneidet zu
+const vorschauQuelle = (bild ?? e.heroBild).src
+const vorschau = vorschauQuelle.includes('cdn.sanity.io')
+  ? vorschauQuelle.split('?')[0] + '?w=1200&h=630&fit=crop&auto=format&q=80'
+  : absolut(vorschauQuelle.includes('platzhalter') ? e.heroBild.src : vorschauQuelle)
+
+// Strukturierte Daten (schema.org) für Google und KI-Assistenten
+const verein = {
+  '@type': 'Organization', '@id': absolut('/#verein'),
+  name: e.verein.name, alternateName: 'Rottaler Pferd', url: absolut('/'), logo: absolut('/img/logo-weiss.png'),
+  email: e.verein.email || undefined, telephone: e.verein.telefon ? telLink(e.verein.telefon).replace('tel:', '') : undefined,
+  address: {'@type': 'PostalAddress', streetAddress: e.verein.strasse, addressLocality: e.verein.ort, addressCountry: 'DE'},
+  sameAs: [e.instagram, e.facebook].filter(Boolean),
+}
+const jsonLd = JSON.stringify({'@context': 'https://schema.org', '@graph': [verein, ...daten]}).replace(/</g, '\\u003c')
+const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER
 
 const menue = [
   {href: '/aktuelles/', text: 'Aktuelles', key: 'aktuelles'},
@@ -25,6 +45,19 @@ const menue = [
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{seitenTitel}</title>
 <meta name="description" content={beschreibung}>
+<link rel="canonical" href={kanonisch}>
+<link rel="sitemap" href="/sitemap-index.xml">
+<meta property="og:type" content={typ}>
+<meta property="og:site_name" content="Rottaler Pferd">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content={titel ?? seitenTitel}>
+<meta property="og:description" content={beschreibung}>
+<meta property="og:url" content={kanonisch}>
+<meta property="og:image" content={vorschau}>
+<meta property="og:image:alt" content={(bild ?? e.heroBild).alt || 'Rottaler Pferd'}>
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" set:html={jsonLd} />
+{goatcounter && <script is:inline data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>}
 <link rel="icon" type="image/png" href="/img/logo-weiss.png">
 <link rel="preload" href="/fonts/Newsreader-latin-11.woff2" as="font" type="font/woff2" crossorigin>
 </head>
@@ -34,7 +67,7 @@ const menue = [
   <div class="w kopf-innen">
     <a href="/" class="marke">
       <img src="/img/logo-weiss.png" alt="" width="26" height="41">
-      <span class="marke-text"><span class="marke-name">Rottaler Pferd</span><span class="marke-zusatz">Freunde &amp; Förderer e.&#8239;V.</span></span>
+      <span class="marke-text"><span class="marke-name">Rottaler Pferd</span><span class="marke-zusatz">Förderkreis e.&#8239;V.</span></span>
     </a>
     <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue">
       <span class="menue-striche" aria-hidden="true"></span><span class="lbl">Menü</span>
@@ -72,7 +105,7 @@ const menue = [
     </nav>
   </div>
   <div class="w fuss-unten">
-    <span>© {new Date().getFullYear()} Freunde und Förderer des Rottaler Pferdes. {e.fotoNachweis}</span>
+    <span>© {new Date().getFullYear()} {e.verein.name} · {e.fotoNachweis}</span>
     <span class="fuss-recht"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
   </div>
 </footer>

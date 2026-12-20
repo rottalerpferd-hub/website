@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 }
 const {g} = Astro.props
 ---
-<Basis titel={g.titel} aktiv="archiv">
+<Basis titel={g.titel} aktiv="archiv" bild={g.titelbild} beschreibung={`${g.anzahl ?? g.bilder.length} Fotos von der ${g.titel} des Förderkreises des Rottaler Pferdes.`}>
   <section class="w" style="padding-top: 112px; padding-bottom: 48px">
     <p class="lbl" style="margin-bottom: 20px"><a href="/archiv/" style="color: var(--mute)">Archiv</a> / {g.anzahl} Fotos</p>
     <h1 class="serif h1">{g.titel}</h1>

@@ -1,15 +1,20 @@
 ---
-import Basis from '../layouts/Basis.astro'
-import Seitenkopf from '../components/Seitenkopf.astro'
-import {einstellungen} from '../lib/inhalte'
+import Basis from '../../layouts/Basis.astro'
+import Seitenkopf from '../../components/Seitenkopf.astro'
+import {einstellungen} from '../../lib/inhalte'
 const e = await einstellungen()
+// Standard: Netlify Forms (kein eigenes Konto nötig). Nur wenn PUBLIC_FORMSPREE_ID gesetzt ist, geht es an Formspree.
 const formspree = import.meta.env.PUBLIC_FORMSPREE_ID as string | undefined
 ---
 <Basis titel="Kontakt">
   <Seitenkopf label="Kontakt" titel="Schreiben" akzent="Sie uns" text="Fragen zur Zucht, zu den Hengsten oder zur Mitgliedschaft? Wir melden uns." />
   <section class="w zwei" style="padding-bottom: 128px; align-items: start">
-    <form class="formular" method="POST" action={formspree ? `https://formspree.io/f/${formspree}` : undefined}>
-      {!formspree && <p class="lbl" style="color: var(--hell)">Formular noch nicht verbunden (PUBLIC_FORMSPREE_ID fehlt)</p>}
+    <form class="formular" name="kontakt" method="POST"
+      action={formspree ? `https://formspree.io/f/${formspree}` : '/kontakt/danke/'}
+      data-netlify={formspree ? undefined : 'true'}
+      netlify-honeypot={formspree ? undefined : '_gotcha'}>
+      {!formspree && <input type="hidden" name="form-name" value="kontakt">}
+      {formspree && <input type="hidden" name="_next" value="https://www.rottalerpferd.de/kontakt/danke/">}
       <div class="paar">
         <label>Vorname<input name="vorname" autocomplete="given-name" required></label>
         <label>Nachname<input name="nachname" autocomplete="family-name" required></label>
@@ -18,7 +23,7 @@ const formspree = import.meta.env.PUBLIC_FORMSPREE_ID as string | undefined
       <label>Telefon (optional)<input name="telefon" type="tel" autocomplete="tel"></label>
       <label>Nachricht<textarea name="nachricht" rows="6" required></textarea></label>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display: none">
-      <button class="btn btn-p" type="submit" disabled={!formspree}>Nachricht senden</button>
+      <button class="btn btn-p" type="submit">Nachricht senden</button>
       <p class="mute" style="font-size: 14px">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
     </form>
     <div>
@@ -35,6 +40,5 @@ const formspree = import.meta.env.PUBLIC_FORMSPREE_ID as string | undefined
   label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-family: var(--mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
   input, textarea { font: 18px/1.5 var(--text); color: #fff; background: var(--surf); border: 1px solid var(--line); border-radius: 0; padding: 14px 16px; letter-spacing: 0; text-transform: none; }
   input:focus, textarea:focus { outline: 2px solid var(--hell); outline-offset: 0; border-color: transparent; }
-  button[disabled] { opacity: .5; cursor: not-allowed; }
   .formular .btn { align-self: flex-start; }
 </style>

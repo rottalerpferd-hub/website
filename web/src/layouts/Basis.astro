@@ -3,8 +3,8 @@ import {einstellungen, telLink, type Bild} from '../lib/inhalte'
 import '../styles/schriften.css'
 import '../styles/global.css'
 
-interface Props { titel?: string; beschreibung?: string; aktiv?: string; bild?: Bild; typ?: 'website' | 'article'; daten?: object[] }
-const {titel, beschreibung = 'Förderkreis des Rottaler Pferdes e. V.: Erhaltungszucht des Rottaler Pferdes, Hengste, Termine und Zuchtschau.', aktiv = '', bild, typ = 'website', daten = []} = Astro.props
+interface Props { titel?: string; beschreibung?: string; aktiv?: string; bild?: Bild; typ?: 'website' | 'article'; daten?: object[]; noindex?: boolean }
+const {titel, beschreibung = 'Förderkreis des Rottaler Pferdes e. V.: Erhaltungszucht des Rottaler Pferdes, Hengste, Termine und Zuchtschau.', aktiv = '', bild, typ = 'website', daten = [], noindex = false} = Astro.props
 const e = await einstellungen()
 const seitenTitel = titel ? `${titel} | Rottaler Pferd` : 'Rottaler Pferd | Förderkreis des Rottaler Pferdes e. V.'
 const site = Astro.site ?? new URL('https://www.rottalerpferd.de')
@@ -46,6 +46,7 @@ const menue = [
 <title>{seitenTitel}</title>
 <meta name="description" content={beschreibung}>
 <link rel="canonical" href={kanonisch}>
+{noindex && <meta name="robots" content="noindex">}
 <link rel="sitemap" href="/sitemap-index.xml">
 <meta property="og:type" content={typ}>
 <meta property="og:site_name" content="Rottaler Pferd">

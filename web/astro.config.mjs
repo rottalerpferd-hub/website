@@ -6,5 +6,5 @@ export default defineConfig({
   site: 'https://www.rottalerpferd.de',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap({filter: (seite) => !/\/(404|impressum|datenschutz)\/?$/.test(seite)})],
+  integrations: [sitemap({filter: (seite) => !/\/(404|impressum|datenschutz|kontakt\/danke)\/?$/.test(seite)})],
 });

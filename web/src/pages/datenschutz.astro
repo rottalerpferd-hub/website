@@ -1,6 +1,7 @@
 ---
 import Basis from '../layouts/Basis.astro'
 import Seitenkopf from '../components/Seitenkopf.astro'
+import DatenschutzStandard from '../components/DatenschutzStandard.astro'
 import {einstellungen} from '../lib/inhalte'
 const e = await einstellungen()
 ---
@@ -9,6 +10,6 @@ const e = await einstellungen()
   <section class="w prosa" style="padding-bottom: 128px">
     {e.datenschutzHtml
       ? <Fragment set:html={e.datenschutzHtml} />
-      : <p>Die Datenschutzerklärung wird in Sanity unter „Allgemeine Einstellungen → Verein und Impressum“ eingetragen.</p>}
+      : <DatenschutzStandard e={e} />}
   </section>
 </Basis>

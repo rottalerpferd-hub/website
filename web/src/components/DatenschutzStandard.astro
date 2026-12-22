@@ -1,0 +1,51 @@
+---
+// Standard-Datenschutzerklärung, passend zu dem, was diese Website technisch tut.
+// Sie erscheint nur, solange in Sanity (Allgemeine Einstellungen → Datenschutzerklärung) nichts eingetragen ist.
+// Wenn ein Dienst dazukommt oder wegfällt, diesen Text anpassen.
+import type {Einstellungen} from '../lib/inhalte'
+interface Props { e: Einstellungen }
+const {e} = Astro.props
+const v = e.verein
+const goatcounter = Boolean(import.meta.env.PUBLIC_GOATCOUNTER)
+const formspree = Boolean(import.meta.env.PUBLIC_FORMSPREE_ID)
+const sozial = [e.instagram && 'Instagram', e.facebook && 'Facebook'].filter(Boolean).join(' und ')
+---
+<p>Wir freuen uns über Ihr Interesse an unserem Verein. Der Schutz Ihrer persönlichen Daten ist uns wichtig. Diese Website kommt ohne Cookies, ohne Werbung und ohne Tracking durch Dritte aus. Im Folgenden erklären wir, welche Daten beim Besuch dennoch verarbeitet werden und warum.</p>
+
+<h2>1. Verantwortlicher</h2>
+<p>{v.name}<br>vertreten durch den 1. Vorsitzenden {v.vorsitz}<br>{v.strasse}<br>{v.ort}<br>E-Mail: <a href={`mailto:${v.email}`}>{v.email}</a>{v.telefon && <><br>Telefon: {v.telefon}</>}</p>
+<p>Einen Datenschutzbeauftragten haben wir nicht bestellt, da wir gesetzlich nicht dazu verpflichtet sind. Bei Fragen zum Datenschutz wenden Sie sich bitte an die oben genannte Adresse.</p>
+
+<h2>2. Hosting und Server-Protokolle</h2>
+<p>Diese Website wird bei Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA, betrieben. Beim Aufruf einer Seite verarbeitet der Server technisch notwendige Daten: Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die zuvor besuchte Seite sowie Browser und Betriebssystem. Diese Daten werden benötigt, um die Website auszuliefern und vor Missbrauch zu schützen, und nicht mit anderen Daten zusammengeführt.</p>
+<p>Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und funktionierenden Internetauftritt (Art. 6 Abs. 1 lit. f DSGVO). Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung. Netlify ist nach dem EU-US Data Privacy Framework zertifiziert; zusätzlich gelten die Standardvertragsklauseln der EU-Kommission (Art. 45 und 46 DSGVO).</p>
+
+<h2>3. Bilder, Videos und Inhalte</h2>
+<p>Texte, Bilder und Videos dieser Website verwalten wir mit Sanity (Sanity AS, Oslo, Norwegen). Bilder und Videos werden direkt von dessen Auslieferungsnetz (cdn.sanity.io) geladen. Dabei wird Ihre IP-Adresse an Sanity übermittelt, weil Ihr Browser die Dateien sonst nicht empfangen kann. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mit Sanity besteht ein Vertrag zur Auftragsverarbeitung; soweit Daten außerhalb des Europäischen Wirtschaftsraums verarbeitet werden, gelten die Standardvertragsklauseln der EU-Kommission.</p>
+<p>Alle Schriftarten liegen auf unserem eigenen Server. Es werden keine Schriften von Google oder anderen Anbietern nachgeladen.</p>
+
+<h2>4. Cookies</h2>
+<p>Diese Website setzt keine Cookies und speichert nichts auf Ihrem Gerät. Deshalb gibt es auch keinen Cookie-Hinweis.</p>
+
+{goatcounter && <>
+  <h2>5. Besucherstatistik</h2>
+  <p>Um zu erfahren, welche Seiten gelesen werden, nutzen wir GoatCounter, einen datensparsamen Zähldienst aus der EU. GoatCounter setzt keine Cookies, speichert keine IP-Adressen und erstellt keine Profile. Erfasst werden nur die aufgerufene Seite, die verweisende Seite, Browsertyp, Bildschirmgröße und das Land, jeweils ohne Bezug zu Ihrer Person. Rechtsgrundlage ist unser berechtigtes Interesse an einer bedarfsgerechten Gestaltung der Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+</>}
+
+<h2>{goatcounter ? '6' : '5'}. Kontakt per E-Mail, Telefon und Kontaktformular</h2>
+<p>Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben (Name, E-Mail-Adresse, gegebenenfalls Telefonnummer und Ihre Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um eine Mitgliedschaft, einen Kauf oder eine Deckanfrage geht, sonst unser berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die Daten, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+{formspree
+  ? <p>Nachrichten aus dem Kontaktformular werden über den Dienst Formspree (Formspree, Inc., USA) an uns weitergeleitet. Mit Formspree besteht ein Vertrag zur Auftragsverarbeitung auf Grundlage der Standardvertragsklauseln der EU-Kommission.</p>
+  : <p>Nachrichten aus dem Kontaktformular werden von unserem Hosting-Anbieter Netlify (siehe Abschnitt 2) entgegengenommen, dort gespeichert und per E-Mail an uns weitergeleitet. Wir löschen sie dort, sobald die Anfrage erledigt ist.</p>}
+
+<h2>{goatcounter ? '7' : '6'}. Links zu anderen Websites{sozial && ' und sozialen Netzwerken'}</h2>
+<p>Unsere Seiten enthalten Links zu anderen Websites{sozial && <>, etwa zu unseren Auftritten bei {sozial}</>}. Es handelt sich um einfache Links, nicht um eingebettete Inhalte: Daten werden erst übertragen, wenn Sie einen Link anklicken. Für die verlinkten Seiten ist deren Betreiber verantwortlich.</p>
+
+<h2>{goatcounter ? '8' : '7'}. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft über Ihre bei uns gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie auf Widerspruch gegen eine Verarbeitung, die auf berechtigtem Interesse beruht (Art. 21 DSGVO). Wenden Sie sich dazu formlos an die oben genannte Adresse.</p>
+<p>Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach, <a href="https://www.lda.bayern.de" rel="noopener">www.lda.bayern.de</a>.</p>
+
+<h2>{goatcounter ? '9' : '8'}. Mitgliederdaten</h2>
+<p>Diese Erklärung betrifft nur die Website. Wie wir die Daten unserer Mitglieder verarbeiten, regelt die Datenschutzerklärung, die Mitglieder beim Eintritt erhalten. Sie kann jederzeit beim Vorstand angefordert werden.</p>
+
+<p class="mute">Stand: Dezember 2026</p>

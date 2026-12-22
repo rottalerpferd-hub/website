@@ -19,7 +19,7 @@ export type Galerie = {slug: string; titel: string; jahr: number; anzahl: number
 export type Einstellungen = {
   heroBild: Bild; heroUntertitel: string; mitgliedBild: Bild; aufnahmeantrag?: string
   zahlen: {wert: string; label: string; hervorheben?: boolean; automatisch?: boolean}[]
-  verein: {name: string; vorsitz: string; strasse: string; ort: string; email: string; telefon: string}
+  verein: {name: string; vorsitz: string; strasse: string; ort: string; email: string; telefon: string; registergericht?: string; registernummer?: string; verantwortlich?: string}
   fremdhengste?: string; datenschutzHtml?: string
   instagram?: string; facebook?: string; fotoNachweis?: string
 }

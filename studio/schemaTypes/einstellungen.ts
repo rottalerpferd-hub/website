@@ -36,6 +36,12 @@ export const einstellungen = defineType({
         defineField({name: 'ort', title: 'PLZ und Ort', type: 'string'}),
         defineField({name: 'email', title: 'E-Mail', type: 'string'}),
         defineField({name: 'telefon', title: 'Telefon', type: 'string'}),
+        defineField({name: 'registergericht', title: 'Registergericht', type: 'string', description: 'z. B. „Amtsgericht Weiden i. d. OPf.“'}),
+        defineField({name: 'registernummer', title: 'Vereinsregisternummer', type: 'string', description: 'z. B. „VR 123“'}),
+        defineField({
+          name: 'verantwortlich', title: 'Verantwortlich für den Inhalt (§ 18 Abs. 2 MStV)', type: 'string',
+          description: 'Name der verantwortlichen Person. Leer lassen, wenn es die/der 1. Vorsitzende ist (Anschrift wie oben).',
+        }),
       ],
     }),
     defineField({name: 'datenschutz', title: 'Datenschutzerklärung', type: 'array', group: 'verein', of: [defineArrayMember({type: 'block'})]}),

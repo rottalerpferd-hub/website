@@ -9,6 +9,11 @@ const e = await einstellungen()
   <section class="w prosa" style="padding-bottom: 128px">
     <p>{e.verein.name}<br>vertreten durch den 1. Vorsitzenden {e.verein.vorsitz}<br>{e.verein.strasse}<br>{e.verein.ort}</p>
     <p>E-Mail: <a href={`mailto:${e.verein.email}`}>{e.verein.email}</a><br>Telefon: {e.verein.telefon}</p>
+    {(e.verein.registergericht || e.verein.registernummer) && (
+      <p>Eingetragen im Vereinsregister<br>{[e.verein.registergericht && `Registergericht: ${e.verein.registergericht}`, e.verein.registernummer && `Registernummer: ${e.verein.registernummer}`].filter(Boolean).join(', ')}</p>
+    )}
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>{e.verein.verantwortlich || e.verein.vorsitz}<br>{e.verein.strasse}<br>{e.verein.ort}</p>
     <p>{e.fotoNachweis}</p>
   </section>
 </Basis>

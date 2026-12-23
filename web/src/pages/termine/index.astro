@@ -1,0 +1,13 @@
+---
+import Basis from '../../layouts/Basis.astro'
+import Seitenkopf from '../../components/Seitenkopf.astro'
+import TerminListe from '../../components/TerminListe.astro'
+import {termine} from '../../lib/inhalte'
+import {veranstaltung} from '../../lib/schema'
+const liste = await termine()
+const site = Astro.site ?? new URL('https://www.rottalerpferd.de')
+---
+<Basis titel="Termine" aktiv="termine" beschreibung="Zuchtschau, Jahreshauptversammlung und weitere Termine des Förderkreises des Rottaler Pferdes." daten={liste.map((t) => veranstaltung(t, site))}>
+  <Seitenkopf label="Veranstaltungen" titel="Die nächsten" akzent="Termine" />
+  <section class="w" style="padding-bottom: 128px"><TerminListe termine={liste} /></section>
+</Basis>

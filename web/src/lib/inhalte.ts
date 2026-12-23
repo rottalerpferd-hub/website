@@ -14,7 +14,11 @@ export type Beitrag = {
   slug: string; titel: string; datum: string; kategorie?: string; bild: Bild
   teaser?: string; html: string; bilder: Bild[]; video?: string; alteAdresse?: string
 }
-export type Termin = {datum: string; titel: string; ort?: string; uhrzeit?: string; beschreibung?: string}
+export type Termin = {
+  datum: string; titel: string; ort?: string; uhrzeit?: string; beschreibung?: string
+  // nur gesetzt, wenn der Termin eine eigene Seite hat (ausführliche Infos, Bild oder PDF)
+  slug?: string; html?: string; bild?: Bild; datei?: string; dateiTitel?: string
+}
 export type Galerie = {slug: string; titel: string; jahr: number; anzahl: number; titelbild: Bild; bilder: Bild[]}
 export type Einstellungen = {
   heroBild: Bild; heroUntertitel: string; mitgliedBild: Bild; aufnahmeantrag?: string
@@ -89,12 +93,33 @@ export async function beitraege(): Promise<Beitrag[]> {
   }))
 }
 
+// Adresse für eine Termin-Seite, z. B. „Zuchtschau Rottaler Pferd“ am 15.08.2027 → zuchtschau-rottaler-pferd-2027
+export function adresse(text: string): string {
+  return text.toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80)
+}
+
+// Alle Termine, auch vergangene (für die Termin-Seiten). termine() liefert nur die kommenden.
+export async function alleTermine(): Promise<Termin[]> {
+  if (!client) return beispiel.termine
+  const roh = await client.fetch(`*[_type == "termin"] | order(datum asc){
+    datum, titel, ort, uhrzeit, beschreibung, inhalt, bild ${BILD}, "datei": datei.asset->url, dateiTitel }`)
+  const vergeben = new Set<string>()
+  return roh.map(({inhalt, bild: b, ...t}: any) => {
+    const hatSeite = (inhalt?.length ?? 0) > 0 || b?.src || t.datei
+    if (!hatSeite) return {...t, datei: undefined}
+    let slug = adresse(`${t.titel} ${t.datum.slice(0, 4)}`)
+    if (vergeben.has(slug)) slug = adresse(`${t.titel} ${t.datum}`)
+    vergeben.add(slug)
+    return {...t, slug, html: inhalt ? toHTML(inhalt) : '', bild: b?.src ? bild(b) : undefined}
+  })
+}
+
 export async function termine(): Promise<Termin[]> {
   const heute = new Date().toISOString().slice(0, 10)
-  const alle: Termin[] = client
-    ? await client.fetch(`*[_type == "termin"] | order(datum asc){datum, titel, ort, uhrzeit, beschreibung}`)
-    : beispiel.termine
-  return alle.filter((t) => t.datum >= heute)
+  return (await alleTermine()).filter((t) => t.datum >= heute)
 }
 
 export async function galerien(): Promise<Galerie[]> {

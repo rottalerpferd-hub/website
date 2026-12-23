@@ -1,0 +1,40 @@
+---
+import Basis from '../../layouts/Basis.astro'
+import {alleTermine, datumLang, wochentag} from '../../lib/inhalte'
+import {veranstaltung} from '../../lib/schema'
+
+// Eigene Seite nur für Termine mit ausführlichen Infos, Bild oder PDF (siehe alleTermine).
+export async function getStaticPaths() {
+  return (await alleTermine()).filter((t) => t.slug).map((t) => ({params: {slug: t.slug}, props: {t}}))
+}
+const {t} = Astro.props
+const site = Astro.site ?? new URL('https://www.rottalerpferd.de')
+const vorbei = t.datum < new Date().toISOString().slice(0, 10)
+const beschreibung = t.beschreibung || `${t.titel} am ${datumLang(t.datum)}${t.ort ? ` in ${t.ort}` : ''}.`
+---
+<Basis titel={t.titel} aktiv="termine" beschreibung={beschreibung} bild={t.bild} daten={[veranstaltung(t, site)]}>
+  <article>
+    <header class="w" style="padding-top: 112px; padding-bottom: 48px; max-width: 1040px">
+      <p class="lbl" style="margin-bottom: 20px"><a href="/termine/" style="color: var(--mute)">Termine</a> / {vorbei ? 'Vergangener Termin' : 'Termin'}</p>
+      <h1 class="serif" style="font-size: clamp(44px, 5.6vw, 80px); line-height: 1; margin-bottom: 40px">{t.titel}</h1>
+      <div class="eckdaten">
+        <div><p class="lbl">Wann</p><p>{wochentag(t.datum)}, {datumLang(t.datum)}{t.uhrzeit && <><br>{t.uhrzeit}</>}</p></div>
+        {t.ort && <div><p class="lbl">Wo</p><p>{t.ort}</p></div>}
+      </div>
+      {vorbei && <p class="mute" style="margin-top: 24px">Dieser Termin liegt in der Vergangenheit.</p>}
+    </header>
+    {t.bild && <div class="w" style="padding-bottom: 56px"><img class="titelbild" src={t.bild.src} alt={t.bild.alt}></div>}
+    <div class="w" style="max-width: 1040px; padding-bottom: 112px">
+      {t.beschreibung && <p class="serif" style="font-size: 26px; line-height: 1.4; margin-bottom: 32px">{t.beschreibung}</p>}
+      {t.html && <div class="prosa" set:html={t.html} />}
+      {t.datei && <a class="btn btn-p" style="margin-top: 32px" href={t.datei} target="_blank" rel="noopener">{t.dateiTitel || 'PDF herunterladen'}</a>}
+      <p style="margin-top: 56px"><a href="/termine/" class="lbl" style="color: var(--hell); text-decoration: none">← Alle Termine</a></p>
+    </div>
+  </article>
+</Basis>
+<style>
+  .eckdaten { display: flex; flex-wrap: wrap; gap: 24px 64px; border-top: 1px solid var(--line); padding-top: 24px; }
+  .eckdaten .lbl { margin-bottom: 8px; }
+  .eckdaten p:not(.lbl) { font-size: 20px; }
+  .titelbild { display: block; max-width: 100%; max-height: 85vh; width: auto; height: auto; margin: 0 auto; }
+</style>

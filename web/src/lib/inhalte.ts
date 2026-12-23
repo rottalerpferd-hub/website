@@ -32,16 +32,18 @@ export const nutztSanity = Boolean(client)
 const PLATZHALTER: Bild = {src: '/img/platzhalter.jpg', alt: ''}
 
 // ---- Bilder -------------------------------------------------------------
-const BILD = `{"src": asset->url, "alt": coalesce(alt, ""), hotspot}`
-type RohBild = {src: string; alt: string; hotspot?: {x: number; y: number}} | null | undefined
+const BILD = `{"src": asset->url, "alt": coalesce(alt, ""), hotspot, "seitenverhaeltnis": asset->metadata.dimensions.aspectRatio}`
+type RohBild = {src: string; alt: string; hotspot?: {x: number; y: number}; seitenverhaeltnis?: number} | null | undefined
 
 function bild(roh: RohBild, breite = 1600): Bild {
   if (!roh?.src) return {src: '', alt: ''}
   // Sanity speichert beim bloßen Öffnen des Bildes einen Mittelpunkt (0.5/0.5). Den behandeln wir als „nicht gesetzt“,
-  // damit der Standardausschnitt (etwas oberhalb der Mitte, siehe .ph in global.css) greift.
+  // damit der Standardausschnitt greift: bei Hochformat (meist ganzes Pferd) etwa ein Drittel von oben,
+  // sonst oben (Köpfe von Personen, siehe .ph in global.css).
   const h = roh.hotspot
   const gesetzt = h && (Math.abs(h.x - 0.5) > 0.01 || Math.abs(h.y - 0.5) > 0.01)
-  const pos = gesetzt ? `${Math.round(h.x * 100)}% ${Math.round(h.y * 100)}%` : undefined
+  const hochformat = (roh.seitenverhaeltnis ?? 1) < 0.85
+  const pos = gesetzt ? `${Math.round(h.x * 100)}% ${Math.round(h.y * 100)}%` : hochformat ? '50% 33%' : undefined
   return {src: `${roh.src}?w=${breite}&fit=max&auto=format&q=80`, alt: roh.alt, pos}
 }
 

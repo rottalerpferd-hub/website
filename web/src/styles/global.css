@@ -29,7 +29,7 @@ h1, h2, h3 { margin: 0; }
 .btn-o { border: 1px solid rgba(255,255,255,.7); color: #fff; background: transparent; } .btn-o:hover { background: #fff; color: var(--ink); }
 .badge { display: inline-block; background: var(--blau); color: #fff; padding: 6px 10px; }
 
-.ph { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .rahmen { overflow: hidden; background: var(--surf); }
 .karte { display: block; text-decoration: none; }
 .karte img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }

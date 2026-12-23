@@ -46,7 +46,7 @@ const collageLabel = mitBildern ? mitBildern.titel : neuesteGalerie?.titel
   </figure>
   <div>
     <p class="lbl" style="margin-bottom: 24px">Die Rasse</p>
-    <h2 class="serif" style="margin-bottom: 32px; font-size: clamp(40px, 4.4vw, 64px); line-height: 1.02">Eine Erhaltungszucht, <em>getragen von 90&nbsp;Mitgliedern.</em></h2>
+    <h2 class="serif" style="margin-bottom: 32px; font-size: clamp(40px, 4.4vw, 64px); line-height: 1.02">Eine Erhaltungszucht, <em>getragen von {(e.mitglieder || '100').replace(/ (?=\d)/, '\u00a0')}&nbsp;Mitgliedern.</em></h2>
     <p class="mute" style="margin-bottom: 18px">Die Rottaler Zucht erhält die original Rottaler Mutterlinie aus dem Stutbuch von 1907, erneuert 1994. Anerkannt werden alle bis 1963 in Bayern eingetragenen Abstammungen; das Stutbuch betreut der Regionalverband Niederbayern-Oberpfalz.</p>
     <p class="mute">Schwerpunkt der Zucht sind Niederbayern, die Oberpfalz und Franken. Die Züchter zeigen ihre Pferde in Schauprogrammen, etwa auf der <span style="color: #fff">Grünen Woche</span> in Berlin oder der <span style="color: #fff">Pferd International</span> in München.</p>
   </div>

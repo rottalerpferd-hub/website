@@ -20,7 +20,7 @@ export type Einstellungen = {
   heroBild: Bild; heroUntertitel: string; mitgliedBild: Bild; aufnahmeantrag?: string
   zahlen: {wert: string; label: string; hervorheben?: boolean; automatisch?: boolean}[]
   verein: {name: string; vorsitz: string; strasse: string; ort: string; email: string; telefon: string; registergericht?: string; registernummer?: string; verantwortlich?: string}
-  fremdhengste?: string; datenschutzHtml?: string
+  fremdhengste?: string; datenschutzHtml?: string; mitglieder?: string
   instagram?: string; facebook?: string; fotoNachweis?: string
 }
 
@@ -55,7 +55,7 @@ export async function einstellungen(): Promise<Einstellungen> {
   if (!client) return {...beispiel.einstellungen, fremdhengste: beispiel.fremdhengste}
   const e = await client.fetch(`*[_id == "einstellungen"][0]{
     heroBild ${BILD}, heroUntertitel, mitgliedBild ${BILD}, "aufnahmeantrag": aufnahmeantrag.asset->url,
-    zahlen, verein, fremdhengste, datenschutz, instagram, facebook, fotoNachweis }`)
+    zahlen, verein, fremdhengste, datenschutz, instagram, facebook, fotoNachweis, mitglieder }`)
   return {
     ...beispiel.einstellungen,
     ...Object.fromEntries(Object.entries(e ?? {}).filter(([, v]) => v != null)),

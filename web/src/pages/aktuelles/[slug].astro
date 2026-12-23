@@ -25,7 +25,7 @@ const artikel = {
     <div class="w" style="padding-bottom: 56px">
       {b.video
         ? <video class="video" src={b.video} controls preload="metadata" playsinline poster={b.bild.src.includes('platzhalter') ? undefined : b.bild.src}></video>
-        : !b.bild.src.includes('platzhalter') && <div class="rahmen" style="aspect-ratio: 16 / 9"><img class="ph" src={b.bild.src} alt={b.bild.alt} style={b.bild.pos ? `object-position: ${b.bild.pos}` : undefined}></div>}
+        : !b.bild.src.includes('platzhalter') && <img class="titelbild" src={b.bild.src} alt={b.bild.alt}>}
     </div>
     <div class="w" style="max-width: 1040px; padding-bottom: 96px">
       <div class="prosa" set:html={b.html} />
@@ -48,6 +48,7 @@ const artikel = {
 </Basis>
 <style>
   .video { display: block; width: 100%; max-height: 80vh; background: #000; }
+  .titelbild { display: block; max-width: 100%; max-height: 85vh; width: auto; height: auto; margin: 0 auto; }
   .weiter { display: block; text-decoration: none; background: var(--surf); border-top: 1px solid var(--line); }
   .weiter:hover .serif { color: var(--hell); }
 </style>

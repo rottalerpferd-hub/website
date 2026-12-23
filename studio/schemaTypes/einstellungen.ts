@@ -11,6 +11,7 @@ export const einstellungen = defineType({
   fields: [
     defineField({name: 'heroBild', title: 'Titelfoto der Startseite', type: 'bild', group: 'start'}),
     defineField({name: 'heroUntertitel', title: 'Text unter der Überschrift', type: 'text', rows: 3, group: 'start'}),
+    defineField({name: 'mitglieder', title: 'Anzahl der Mitglieder', type: 'string', group: 'start', description: 'Erscheint auf der Startseite: „getragen von … Mitgliedern“. Z. B. „100“ oder „über 100“.'}),
     defineField({
       name: 'zahlen', title: 'Kennzahlen', type: 'array', group: 'start',
       of: [defineArrayMember({type: 'object', fields: [

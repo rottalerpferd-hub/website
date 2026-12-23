@@ -5,6 +5,7 @@ export const bild = defineType({
   name: 'bild',
   title: 'Bild',
   type: 'image',
+  description: 'Bildausschnitt festlegen: im Bild auf das Stift-Symbol klicken und den Kreis auf das Wichtigste ziehen, z. B. den Kopf. Die Website schneidet das Bild dann so zu, dass dieser Punkt sichtbar bleibt.',
   options: {hotspot: true},
   fields: [
     defineField({

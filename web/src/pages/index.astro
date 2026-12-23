@@ -3,6 +3,7 @@ import Basis from '../layouts/Basis.astro'
 import HengstKarte from '../components/HengstKarte.astro'
 import BeitragKarte from '../components/BeitragKarte.astro'
 import TerminListe from '../components/TerminListe.astro'
+import Hinweis from '../components/Hinweis.astro'
 import {einstellungen, hengste, beitraege, termine, vorstand, galerien, klein} from '../lib/inhalte'
 
 const e = await einstellungen()
@@ -158,6 +159,7 @@ const collageLabel = mitBildern ? mitBildern.titel : neuesteGalerie?.titel
   </div>
 </section>
 
+<Hinweis hinweis={e.hinweis} />
 </Basis>
 
 <style>

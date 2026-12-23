@@ -25,6 +25,7 @@ export type Einstellungen = {
   zahlen: {wert: string; label: string; hervorheben?: boolean; automatisch?: boolean}[]
   verein: {name: string; vorsitz: string; strasse: string; ort: string; email: string; telefon: string; registergericht?: string; registernummer?: string; verantwortlich?: string}
   fremdhengste?: string; datenschutzHtml?: string; mitglieder?: string
+  hinweis?: {aktiv?: boolean; titel?: string; text?: string; bild?: Bild; linkText?: string; linkZiel?: string; bis?: string}
   instagram?: string; facebook?: string; fotoNachweis?: string
 }
 
@@ -65,13 +66,15 @@ export async function einstellungen(): Promise<Einstellungen> {
   if (!client) return {...beispiel.einstellungen, fremdhengste: beispiel.fremdhengste}
   const e = await client.fetch(`*[_id == "einstellungen"][0]{
     heroBild ${BILD}, heroUntertitel, mitgliedBild ${BILD}, "aufnahmeantrag": aufnahmeantrag.asset->url,
-    zahlen, verein, fremdhengste, datenschutz, instagram, facebook, fotoNachweis, mitglieder }`)
+    zahlen, verein, fremdhengste, datenschutz, instagram, facebook, fotoNachweis, mitglieder,
+    hinweis{aktiv, titel, text, linkText, linkZiel, bis, bild ${BILD}} }`)
   return {
     ...beispiel.einstellungen,
     ...Object.fromEntries(Object.entries(e ?? {}).filter(([, v]) => v != null)),
     heroBild: e?.heroBild ? bild(e.heroBild, 2400) : beispiel.einstellungen.heroBild,
     mitgliedBild: e?.mitgliedBild ? bild(e.mitgliedBild, 2000) : beispiel.einstellungen.mitgliedBild,
     datenschutzHtml: e?.datenschutz ? toHTML(e.datenschutz) : undefined,
+    hinweis: e?.hinweis ? {...e.hinweis, bild: e.hinweis.bild?.src ? bild(e.hinweis.bild, 1200) : undefined} : undefined,
   } as Einstellungen
 }
 

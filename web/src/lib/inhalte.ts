@@ -37,7 +37,11 @@ type RohBild = {src: string; alt: string; hotspot?: {x: number; y: number}} | nu
 
 function bild(roh: RohBild, breite = 1600): Bild {
   if (!roh?.src) return {src: '', alt: ''}
-  const pos = roh.hotspot ? `${Math.round(roh.hotspot.x * 100)}% ${Math.round(roh.hotspot.y * 100)}%` : undefined
+  // Sanity speichert beim bloßen Öffnen des Bildes einen Mittelpunkt (0.5/0.5). Den behandeln wir als „nicht gesetzt“,
+  // damit der Standardausschnitt (etwas oberhalb der Mitte, siehe .ph in global.css) greift.
+  const h = roh.hotspot
+  const gesetzt = h && (Math.abs(h.x - 0.5) > 0.01 || Math.abs(h.y - 0.5) > 0.01)
+  const pos = gesetzt ? `${Math.round(h.x * 100)}% ${Math.round(h.y * 100)}%` : undefined
   return {src: `${roh.src}?w=${breite}&fit=max&auto=format&q=80`, alt: roh.alt, pos}
 }
 
